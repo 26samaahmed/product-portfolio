@@ -7,10 +7,13 @@
 
   import { projects } from '$lib/data/projects';
   import { audioSegments } from '$lib/data/audioSegments';
+  import { caseStudies } from '$lib/case-studies';
 
   const slug = $derived(page.params.slug);
 
   const project = $derived(projects.find((item) => item.slug === slug));
+
+  const CaseStudy = $derived(slug ? caseStudies[slug] : undefined);
 
   let activeAudioElement: HTMLAudioElement | null = null;
 
@@ -103,6 +106,12 @@
               {/if}
             {/each}
           </div>
+        </div>
+
+        <!-- CODED CASE STUDY (registered in $lib/case-studies) -->
+      {:else if CaseStudy}
+        <div class="page-reveal delay-1 mt-12">
+          <CaseStudy />
         </div>
 
         <!-- FIGMA CASE STUDY -->
