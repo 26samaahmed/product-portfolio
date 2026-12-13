@@ -16,11 +16,16 @@
 </svelte:head>
 
 <main
-  class="font-portfolio flex min-h-screen flex-col bg-[#4B302E] p-4 pt-1 text-[#F5F3ED]"
+  class="font-portfolio flex min-h-screen flex-col bg-[#48232C] p-4 pt-1 text-[#F5F3ED]"
 >
   <Header dark />
 
-  <div class="mx-auto w-full max-w-3xl flex-1 pt-14 pb-14">
+  <!-- Same width as the home page and footer, so the edges line up -->
+  <div
+    class="mx-auto grid w-full max-w-5xl flex-1 content-start gap-12 pt-14 pb-14 md:grid-cols-12 md:gap-10"
+  >
+    <!-- LEFT: heading, tabs, text -->
+    <div class="md:col-span-7">
     <!-- Heading -->
     <div class="page-reveal">
       <h1
@@ -56,101 +61,129 @@
       </div>
     </div>
 
-    <!-- Content -->
-    <div
-      class="page-reveal delay-1 space-y-6 text-base leading-relaxed text-[#E9E3DA] md:text-lg"
-    >
+    <!-- Content: one lead line, then a narrower reading column -->
+    <div class="page-reveal delay-1">
       {#if selected === 'career'}
-        <div class="space-y-6">
+        <p class="text-xl leading-snug text-[#F5F3ED] md:text-xl">
+          I studied Computer Science, and now I spend my days asking people how
+          they use things.
+        </p>
+
+        <div
+          class="mt-8 space-y-5 text-base leading-relaxed text-[#E9E3DA] md:text-base"
+        >
           <p>
-            I recently graduated from Cal State Fullerton with a degree in
-            Computer Science, where I led
+            I graduated from Cal State Fullerton in May 2026. Along the way I
+            led
             <span class="font-medium text-[#C4CBAF]">
               cross-functional teams
-            </span>, co-directed FullyHacks 2025, and served as Web Lead for
+            </span>, co-directed FullyHacks 2025, and was Web Lead for
             FullyBeyond 2024, our first student-run designathon.
           </p>
 
           <p>
-            In Summer 2025, I worked as a
-            <span class="font-medium text-[#C4CBAF]">
-              User Experience Researcher at LPL Financial
-            </span>, where I explored how user insights can meaningfully shape
-            product and design decisions. I currently work at LPL Financial as a
-            <span class="font-medium text-[#C4CBAF]"> UX Researcher </span>,
-            continuing to grow in product thinking and user-centered design.
-          </p>
-
-          <p>
-            What excites me most about product and UX is being involved in the
-            full journey, from understanding the problem to shaping solutions
-            that genuinely improve user experiences. I love collaborating with
-            diverse teams, asking the right questions, and turning insights into
-            thoughtful, impactful products.
+            At
+            <span class="font-medium text-[#C4CBAF]">LPL Financial</span>
+            I started as a UX Research intern in summer 2025 and stayed on as a
+            UX Researcher. Most of my time goes to interviewing financial
+            advisors about where their workflows get frustrating. I'm also
+            building a web app that puts our design team's AI resources in one
+            place.
           </p>
         </div>
       {:else if selected === 'now'}
-        <div class="space-y-6">
+        <p class="text-xl leading-snug text-[#F5F3ED] md:text-xl">
+          Mostly yoga, songs on repeat, and Miffy.
+        </p>
+
+        <div
+          class="mt-8 space-y-5 text-base leading-relaxed text-[#E9E3DA] md:text-base"
+        >
           <p>
-            Outside of work, I'm usually planning my next trip, listening to
-            music, or picking up a new creative hobby. Lately that's been
-            learning DaVinci Resolve, experimenting with Adobe Illustrator, and
-            trying to be more creative outside of research and design.
+            Outside of work I'm usually planning my next trip, listening to
+            music, or picking up a new creative hobby. Lately that's yoga.
+            Working out isn't really my thing, so this is the closest I'll get
+            to being active.
           </p>
 
           <p>
-            A lot of my daily life revolves around music I replay too much, and
-            shows I randomly get attached to for no reason.
+            I replay songs way too much and get attached to shows for no good
+            reason, k-dramas especially.
           </p>
 
           <p>
-            I’ve somehow become a collector of all things Miffy. It started with
-            a small Miffy lamp and slowly turned into a collection of things I
-            definitely did not need but bought anyway.
+            Somehow I'm now a Miffy collector. It started with one small lamp
+            and turned into a bunch of things I definitely didn't need but
+            bought anyway.
           </p>
 
           <p>
-            More than anything, I like trying new things and finding new
-            interests. If something sounds fun, there’s a pretty good chance
-            I’ll eventually try it. I’m slowly practicing the art of patience
-            and trusting the process.
+            More than anything, I like trying new things. If something sounds
+            fun, I'll probably end up doing it eventually. I'm also slowly
+            learning patience and trusting the process.
           </p>
         </div>
       {:else}
-        <div class="space-y-6">
-          <p>
-            I have a long list of things I want to try someday, even if I have
-            no idea how to do them right now.
-          </p>
+        <p class="text-xl leading-snug text-[#F5F3ED] md:text-xl">
+          A long list of things I have no idea how to do yet.
+        </p>
 
-          <p>
-            I want to write a song even though I don’t know how to sing or play
-            an instrument. I do own a guitar I got for my 20th birthday though,
-            so maybe that’s a start.
-          </p>
+        <ul
+          class="mt-8 space-y-5 text-base leading-relaxed text-[#E9E3DA] md:text-base"
+        >
+          <li class="flex gap-4">
+            <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true">
+              ✷
+            </span>
+            <p>
+              Write a song, even though I can't sing or play an instrument. I do
+              have a guitar from my 20th birthday, so that's a start.
+            </p>
+          </li>
 
-          <p>
-            I'd love to direct a movie someday despite knowing nothing about
-            filmmaking. I’ve always been drawn to storytelling, even back in
-            high school when I used to read books, I would see them like movies
-            in my head. I’d imagine faces for characters, build scenes visually,
-            and basically direct the story as I read. I always thought that was
-            fascinating.
-          </p>
+          <li class="flex gap-4">
+            <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true">
+              ✷
+            </span>
+            <p>
+              Direct a movie, despite knowing nothing about filmmaking. In high
+              school, whenever I read a book, I'd picture the characters' faces
+              and build the scenes in my head, basically directing as I read.
+            </p>
+          </li>
 
-          <p>
-            I also hope to retire in my 30s. Is it realistic? Probably not. Am I
-            still going to try? Absolutely.
-          </p>
+          <li class="flex gap-4">
+            <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true">
+              ✷
+            </span>
+            <p>
+              Retire in my 30s. Realistic? Probably not. Am I going to try
+              anyway? Absolutely.
+            </p>
+          </li>
 
-          <p>
-            I'd love to travel more, create something that reaches millions of
-            people, and maybe settle somewhere in the countryside of Korea or
-            Japan one day.
-          </p>
-        </div>
+          <li class="flex gap-4">
+            <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true">
+              ✷
+            </span>
+            <p>
+              Travel more and
+              maybe end up in the countryside of Korea or Japan one day.
+            </p>
+          </li>
+        </ul>
       {/if}
     </div>
+    </div>
+
+    <!-- RIGHT: photo -->
+    <figure class="page-reveal delay-1 mx-auto mt-10 md:col-span-5 md:mx-0 md:ml-auto md:pt-2">
+      <img
+        src="/about-me2.jpg"
+        alt="Sama Ahmed at her graduation"
+        class="reveal-photo delay-photo aspect-[4/5] w-[220px] rounded-t-[999px] rounded-b-2xl object-cover object-[50%_65%] shadow-sm transition-transform duration-300 hover:-translate-y-1 md:w-[300px]"
+      />
+    </figure>
   </div>
 
   <Footer dark />

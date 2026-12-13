@@ -3,15 +3,18 @@
 
   export let projects: Project[] = [];
   export let dark = false;
+  export let onSelect: (project: Project) => void = () => {};
 </script>
 
 <div>
   {#each projects as project}
     <div class="mb-10">
       <div class="mb-2 flex flex-col gap-4 md:flex-row md:items-center">
-        <a
-          href={`/projects/${project.slug}`}
-          class="group inline-flex w-fit items-center gap-2 text-2xl transition-colors duration-200
+        <button
+          type="button"
+          on:click={() => onSelect(project)}
+          aria-haspopup="dialog"
+          class="group inline-flex w-fit items-center gap-3 text-left text-2xl transition-colors duration-200
             {dark
             ? 'text-[#F5F3ED] hover:text-[#C4CBAF]'
             : 'text-[#292B27] hover:text-[#35483A]'}"
@@ -23,12 +26,13 @@
           </span>
 
           <span
-            class="text-lg opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100
+            class="text-sm italic opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 [@media(hover:none)]:opacity-60
             {dark ? 'text-[#D4C0AD]' : 'text-[#783D46]'}"
+            aria-hidden="true"
           >
-            ↗
+            view
           </span>
-        </a>
+        </button>
       </div>
 
       <div

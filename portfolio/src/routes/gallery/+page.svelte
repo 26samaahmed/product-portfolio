@@ -112,14 +112,14 @@
 <svelte:window on:keydown={handleKeydown} />
 
 <main
-  class="font-portfolio flex min-h-screen flex-col bg-[#4B302E] p-4 pt-1 text-[#F5F3ED]"
+  class="font-portfolio flex min-h-screen flex-col bg-[#48232C] p-4 pt-1 text-[#F5F3ED]"
 >
   <Header dark />
 
   <div class="mx-auto w-full max-w-6xl flex-1 pt-14 pb-20">
     <!-- Intro -->
     <section class="page-reveal">
-      <p class="mb-3 text-sm italic text-[#D7C3B8]">
+      <p class="mb-3 text-sm italic text-[#D4C0AD]">
         a little corner for things I capture + create
       </p>
 
@@ -159,7 +159,7 @@
       {#if activeGallery === 'photos'}
         <section class="gallery-reveal mt-10">
           <p
-            class="mb-10 max-w-3xl text-base leading-relaxed text-[#E7E1DA] md:text-lg"
+            class="mb-10 max-w-3xl text-base leading-relaxed text-[#E9E3DA] md:text-lg"
           >
             getting more into capturing what's around me through my Kodak
             digicam.
@@ -191,7 +191,7 @@
       {:else}
         <section class="gallery-reveal mt-10">
           <p
-            class="mb-10 max-w-3xl text-base leading-relaxed text-[#E7E1DA] md:text-lg"
+            class="mb-10 max-w-3xl text-base leading-relaxed text-[#E9E3DA] md:text-lg"
           >
             challenging myself to create something new every week and
             documenting my progress along the way.
@@ -228,13 +228,13 @@
                     </p>
 
                     <p
-                      class="mt-1 text-sm text-[#E7E1DA] transition-colors duration-200 group-hover:text-[#F5F3ED]"
+                      class="mt-1 text-sm text-[#E9E3DA] transition-colors duration-200 group-hover:text-[#F5F3ED]"
                     >
                       {design.title}
                     </p>
                   </div>
 
-                  <p class="pt-0.5 text-xs italic text-[#D7C3B8]">
+                  <p class="pt-0.5 text-xs italic text-[#D4C0AD]">
                     {design.date}
                   </p>
                 </div>
@@ -252,7 +252,7 @@
 <!-- PHOTO LIGHTBOX -->
 {#if selectedPhoto}
   <div
-    class="lightbox fixed inset-0 z-50 flex items-center justify-center bg-[#241817]/95 p-5 md:p-10"
+    class="lightbox fixed inset-0 z-50 flex items-center justify-center bg-[#2A1318]/95 p-5 md:p-10"
     role="presentation"
     on:click={closeLightbox}
   >
@@ -268,7 +268,7 @@
         <button
           type="button"
           on:click={closeLightbox}
-          class="group flex items-center gap-2 text-sm text-[#D7C3B8] transition-colors duration-200 hover:text-[#F5F3ED]"
+          class="group flex items-center gap-2 text-sm text-[#D4C0AD] transition-colors duration-200 hover:text-[#F5F3ED]"
           aria-label="Close photo"
         >
           close
@@ -296,7 +296,7 @@
 <!-- DESIGN LIGHTBOX -->
 {#if selectedDesign}
   <div
-    class="lightbox fixed inset-0 z-50 flex items-center justify-center bg-[#241817]/95 p-5 md:p-10"
+    class="lightbox fixed inset-0 z-50 flex items-center justify-center bg-[#2A1318]/95 p-5 md:p-10"
     role="presentation"
     on:click={closeLightbox}
   >
@@ -312,7 +312,7 @@
         <button
           type="button"
           on:click={closeLightbox}
-          class="group flex items-center gap-2 text-sm text-[#D7C3B8] transition-colors duration-200 hover:text-[#F5F3ED]"
+          class="group flex items-center gap-2 text-sm text-[#D4C0AD] transition-colors duration-200 hover:text-[#F5F3ED]"
           aria-label="Close design"
         >
           close
@@ -346,7 +346,7 @@
           </p>
         </div>
 
-        <p class="text-xs italic text-[#D7C3B8]">
+        <p class="text-xs italic text-[#D4C0AD]">
           {selectedDesign.date}
         </p>
       </div>

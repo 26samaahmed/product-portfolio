@@ -1,9 +1,14 @@
 <script lang="ts">
+  import { page } from '$app/state';
+  import { goto } from '$app/navigation';
+
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import ProjectList from '$lib/components/WorkList.svelte';
+  import ProjectModal from '$lib/components/ProjectModal.svelte';
   import Tab from '$lib/components/Tab.svelte';
 
+  import type { Project } from '$lib/types';
   import { projects } from '$lib/data/projects';
 
   const categories = [
@@ -14,15 +19,45 @@
     { label: 'audio', value: 'audio' },
   ];
 
-  let activeCategory = 'experience';
+  let activeCategory = $state('experience');
 
-  $: filteredProjects = projects.filter(
-    (project) => project.category === activeCategory,
+  const filteredProjects = $derived(
+    projects.filter((project) => project.category === activeCategory),
   );
+
+  const selectedProject = $derived(
+    projects.find(
+      (project) => project.slug === page.url.searchParams.get('project'),
+    ),
+  );
+
+  function openProject(project: Project) {
+    goto(`?project=${project.slug}`, {
+      keepFocus: true,
+      noScroll: true,
+    });
+  }
+
+  function closeProject() {
+    goto('/work', {
+      keepFocus: true,
+      noScroll: true,
+      replaceState: true,
+    });
+  }
 </script>
 
+
+<svelte:head>
+  <title>
+    {selectedProject
+      ? `${selectedProject.title} — Sama Ahmed`
+      : 'My Work — Sama Ahmed'}
+  </title>
+</svelte:head>
+
 <main
-  class="font-portfolio flex min-h-screen flex-col bg-[#4B302E] p-4 pt-1 text-[#F5F3ED]"
+  class="font-portfolio flex min-h-screen flex-col bg-[#48232C] p-4 pt-1 text-[#F5F3ED]"
 >
   <Header dark />
 
@@ -62,13 +97,25 @@
     <!-- Projects -->
     <div class="page-reveal delay-2">
       {#key activeCategory}
-        <ProjectList projects={filteredProjects} dark={true} />
+        <ProjectList
+          projects={filteredProjects}
+          dark={true}
+          onSelect={openProject}
+        />
       {/key}
     </div>
   </div>
 
   <Footer dark />
 </main>
+
+<!-- Project modal -->
+{#if selectedProject}
+  <ProjectModal
+    project={selectedProject}
+    onClose={closeProject}
+  />
+{/if}
 
 <style>
   @keyframes fade-up {

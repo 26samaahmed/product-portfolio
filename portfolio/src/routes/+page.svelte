@@ -2,17 +2,6 @@
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import PrimaryLink from '$lib/components/PrimaryLink.svelte';
-
-  const socials = [
-    {
-      name: 'Spotify',
-      url: 'https://open.spotify.com/user/31ctofzgoost2ub5nsufbyuprlwu?si=c710841ff20243b4',
-    },
-    {
-      name: 'Letterboxd',
-      url: 'https://boxd.it/iTNx7',
-    },
-  ];
 </script>
 
 <svelte:head>
@@ -25,7 +14,7 @@
 </svelte:head>
 
 <main
-  class="font-portfolio flex min-h-screen flex-col bg-[#4B302E] p-4 pt-1 text-[#F5F3ED]"
+  class="font-portfolio flex min-h-screen flex-col bg-[#48232C] p-4 pt-1 text-[#F5F3ED]"
 >
   <Header dark />
 
@@ -36,12 +25,12 @@
     <div class="max-w-3xl flex-1">
       <!-- Heading -->
       <h1
-        class="group reveal delay-1 flex items-center gap-3 text-4xl font-medium leading-tight tracking-tight md:text-5xl"
+        class="group reveal delay-1 flex items-center gap-3 text-5xl font-medium leading-tight tracking-tight"
       >
         <span>Hi, I'm Sama Ahmed</span>
 
         <span
-          class="inline-flex translate-y-[1px] items-center text-xl text-[#C4CBAF] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110 md:text-2xl"
+          class="inline-flex translate-y-[1px] items-center text-2xl text-[#C4CBAF] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110 md:text-3xl"
           aria-hidden="true"
         >
           ✷
@@ -49,13 +38,13 @@
       </h1>
 
       <!-- Bio -->
-      <div class="reveal delay-2 mt-9 max-w-2xl">
-        <p class="text-lg text-[#E9E3DA] md:text-xl">
+      <div class="reveal delay-2 mt-8 max-w-2xl">
+        <p class="text-xl text-[#F5F3ED] md:text-2xl">
           UX Researcher at
           <span class="font-medium text-[#C4CBAF]"> LPL Financial </span>
         </p>
 
-        <p class="mt-1.5 text-base italic text-[#D4C0AD] md:text-lg">
+        <p class="mt-2 text-base italic text-[#D4C0AD] md:text-lg">
           collecting miffy things & watching way too many k-dramas
         </p>
       </div>
@@ -84,15 +73,15 @@
 
     <!-- RIGHT -->
     <div class="flex flex-col items-center md:ml-auto md:items-end">
-      <!-- Photo -->
+      <!-- Photo (arch, no border) -->
       <img
         src="/about-me.jpg"
         alt="Sama Ahmed graduation"
-        class="reveal-photo delay-photo w-[220px] rounded-2xl object-cover shadow-sm transition-transform duration-300 hover:-translate-y-1 md:w-[300px]"
+        class="reveal-photo delay-photo aspect-[4/5] w-[220px] rounded-t-[999px] rounded-b-2xl object-cover object-[50%_65%] shadow-sm transition-transform duration-300 hover:-translate-y-1 md:w-[300px]"
       />
 
       <!-- Location -->
-      <div class="reveal delay-4 mt-3 flex items-center gap-2">
+      <div class="reveal delay-4 mt-4 flex items-center gap-2">
         <span class="h-px w-5 bg-[#C4CBAF]"></span>
 
         <p class="text-xs tracking-wide text-[#D4C0AD] italic">
@@ -100,33 +89,6 @@
         </p>
 
         <span class="text-xs text-[#C4CBAF]">✷</span>
-      </div>
-
-      <!-- Personal Links -->
-      <div class="reveal delay-4 mt-5 w-full max-w-[300px]">
-        <!-- Divider -->
-        <div class="h-px w-full bg-[#F5F3ED]/15"></div>
-
-        <!-- Social Links -->
-        <div class="mt-4 flex items-center justify-center gap-7 md:justify-end">
-          {#each socials as social}
-            <a
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group inline-flex items-center gap-1.5 text-sm text-[#E9E3DA] transition-colors duration-200 hover:text-[#C4CBAF]"
-            >
-              {social.name}
-
-              <span
-                class="text-[#C4CBAF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              >
-                ↗
-              </span>
-            </a>
-          {/each}
-        </div>
       </div>
     </div>
   </section>

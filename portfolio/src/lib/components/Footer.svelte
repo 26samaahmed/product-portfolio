@@ -20,12 +20,12 @@
       external: false,
     },
     {
-      name: 'Linkedin',
+      name: 'LinkedIn',
       link: 'https://www.linkedin.com/in/sama-ahmedd/',
       external: true,
     },
     {
-      name: 'Github',
+      name: 'GitHub',
       link: 'https://github.com/26samaahmed',
       external: true,
     },
@@ -59,7 +59,7 @@
 </p>
 
 <div class="mx-auto mb-1 w-full max-w-4xl md:max-w-5xl">
-  <div class="h-px {dark ? 'bg-[#6A5050]' : 'bg-[#DEDDD4]'}"></div>
+  <div class="h-px {dark ? 'bg-[#F5F3ED]/15' : 'bg-[#DEDDD4]'}"></div>
 </div>
 
 <div

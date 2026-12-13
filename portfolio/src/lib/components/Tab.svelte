@@ -7,7 +7,10 @@
 
 <button
   on:click={onClick}
-  class="relative cursor-pointer pb-1 text-base transition-all duration-200
+  class="relative cursor-pointer pb-1 text-base transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4
+    {dark
+    ? 'focus-visible:outline-[#C4CBAF]'
+    : 'focus-visible:outline-[#35483A]'}
     {dark
     ? active
       ? 'text-[#C4CBAF]'

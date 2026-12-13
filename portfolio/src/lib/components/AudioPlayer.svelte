@@ -3,6 +3,7 @@
 
   export let segment: AudioSegment;
   export let onPlay: (audioElement: HTMLAudioElement) => void;
+  export let light = false;
 
   let audioElement: HTMLAudioElement;
   let isPlaying = false;
@@ -57,7 +58,7 @@
 <div class="group py-7 transition-colors duration-300 md:py-8">
   <div class="flex gap-5 md:gap-8">
     <!-- Number -->
-    <p class="pt-1 text-sm text-[#C4CBAF]">
+    <p class="pt-1 text-sm {light ? 'text-[#5E6B4E]' : 'text-[#C4CBAF]'}">
       {segment.number}
     </p>
 
@@ -68,24 +69,24 @@
       >
         <div>
           <h2
-            class="text-xl font-medium tracking-tight text-[#F5F3ED] md:text-2xl"
+            class="text-lg font-medium tracking-tight md:text-xl {light ? 'text-[#48232C]' : 'text-[#F5F3ED]'}"
           >
             {segment.title}
           </h2>
 
-          <p class="mt-1 text-sm italic text-[#D7C3B8]">
+          <p class="mt-1 text-sm italic {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}">
             {segment.guest}
           </p>
         </div>
 
-        <p class="text-sm text-[#D7C3B8]">
+        <p class="text-sm {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}">
           {segment.duration}
         </p>
       </div>
 
       <!-- Description -->
       <p
-        class="mt-4 max-w-2xl text-sm leading-relaxed text-[#E7E1DA] md:text-base"
+        class="mt-3 text-sm leading-relaxed {light ? 'text-[#48232C]/85' : 'text-[#E9E3DA]'}"
       >
         {segment.description}
       </p>
@@ -98,14 +99,14 @@
           aria-label={isPlaying
             ? `Pause ${segment.title}`
             : `Play ${segment.title}`}
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C4CBAF] text-sm text-[#4B302E] transition duration-200 hover:scale-105 hover:bg-[#F5F3ED]"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm transition duration-200 hover:scale-105 {light ? 'bg-[#48232C] text-[#F5F3ED] hover:bg-[#5E6B4E]' : 'bg-[#C4CBAF] text-[#48232C] hover:bg-[#F5F3ED]'}"
         >
           {isPlaying ? 'Ⅱ' : '▶'}
         </button>
 
         <div class="flex min-w-0 flex-1 items-center gap-3">
           <!-- Current time -->
-          <span class="w-9 text-right text-xs text-[#D7C3B8]">
+          <span class="w-9 text-right text-xs {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}">
             {formatTime(currentTime)}
           </span>
 
@@ -119,10 +120,11 @@
             on:input={seek}
             aria-label={`Seek through ${segment.title}`}
             class="audio-progress min-w-0 flex-1"
+            class:light
           />
 
           <!-- Duration -->
-          <span class="w-9 text-xs text-[#D7C3B8]">
+          <span class="w-9 text-xs {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}">
             {duration ? formatTime(duration) : segment.duration}
           </span>
         </div>
@@ -184,5 +186,18 @@
 
   .audio-progress::-moz-range-thumb:active {
     cursor: grabbing;
+  }
+
+  /* Light (cream) modal variant */
+  .audio-progress.light {
+    background: rgba(72, 35, 44, 0.2);
+  }
+
+  .audio-progress.light::-webkit-slider-thumb {
+    background: #48232c;
+  }
+
+  .audio-progress.light::-moz-range-thumb {
+    background: #48232c;
   }
 </style>

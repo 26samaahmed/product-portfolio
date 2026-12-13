@@ -278,11 +278,11 @@
   /* Contrast on cream buttons */
 
   .cursor-star.cursor-dark {
-    color: #4b302e;
+    color: #48232c;
   }
 
   .cursor-ring.cursor-dark {
-    border-color: #4b302e;
+    border-color: #48232c;
   }
 
   /* Tiny stardust particles */
@@ -328,7 +328,7 @@
   }
 
   .particle-burst.burst-dark {
-    color: #4b302e;
+    color: #48232c;
   }
 
   .burst-dot {

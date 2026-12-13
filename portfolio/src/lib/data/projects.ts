@@ -1,3 +1,4 @@
+
 import type { Project } from '$lib/types';
 
 export const projects: Project[] = [
@@ -10,8 +11,6 @@ export const projects: Project[] = [
       'Researching how financial advisors navigate complex product workflows, while exploring new ways to turn user needs into better experiences, tools, and product decisions.',
     category: 'experience',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -23,8 +22,6 @@ export const projects: Project[] = [
       'Redesigning how students discover DJs, stories, and past content for CSUF’s student-run radio station, from rethinking key pages to building a semester archive.',
     category: 'experience',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -36,8 +33,6 @@ export const projects: Project[] = [
       'Turning usability friction into product direction for a platform serving 30,000+ financial advisors through heuristic evaluation, research synthesis, and cross-functional collaboration.',
     category: 'experience',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -49,8 +44,6 @@ export const projects: Project[] = [
       'Building a stronger design community at CSUF through hands-on Figma and FigJam workshops, events, and learning experiences that reached 100+ students.',
     category: 'leadership',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -62,8 +55,6 @@ export const projects: Project[] = [
       'Growing from designer to co-director of CSUF’s annual hackathon, leading 50+ organizers across teams while shaping an experience that drove a 35% year-over-year increase in project submissions.',
     category: 'leadership',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -75,8 +66,6 @@ export const projects: Project[] = [
       'Reimagining the nostalgic photo booth as a collaborative digital experience, while leading the team and translating playful interactions into a working product.',
     category: 'technical',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -88,8 +77,6 @@ export const projects: Project[] = [
       'Maintaining a student-built platform while supporting the community behind it, reviewing 40+ pull requests, helping 70+ open-source contributors, and teaching students how to build for the web.',
     category: 'technical',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -101,8 +88,6 @@ export const projects: Project[] = [
       'Leading a five-person development team to turn CSUF’s first student-run designathon into a digital experience built for 100+ attendees.',
     category: 'technical',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -114,8 +99,6 @@ export const projects: Project[] = [
       'Exploring a more visual way to experience music by translating sound into color-driven interactions inspired by synesthesia and designed with deaf users in mind.',
     category: 'design',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -127,8 +110,6 @@ export const projects: Project[] = [
       'Exploring how AI-powered recommendations could help college students move from wanting to go out more to actually finding local experiences that feel worth showing up for.',
     category: 'design',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
@@ -140,8 +121,6 @@ export const projects: Project[] = [
       'Rethinking student transportation around two everyday barriers, cost and convenience, by bringing transit options together and rewarding more sustainable choices.',
     category: 'design',
     type: 'case-study',
-    figmaEmbedUrl: '',
-    figmaUrl: '',
   },
 
   {
