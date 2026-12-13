@@ -8,7 +8,6 @@
 
 <svelte:head>
   <title>About — Sama Ahmed</title>
-
   <meta
     name="description"
     content="A little more about Sama Ahmed, her career, creative interests, and things she hopes to do someday."
@@ -20,20 +19,19 @@
 >
   <Header dark />
 
-  <!-- Same width as the home page and footer, so the edges line up -->
-  <div
-    class="mx-auto grid w-full max-w-5xl flex-1 content-start gap-12 pt-14 pb-14 md:grid-cols-12 md:gap-10"
+  <!-- Match landing page layout -->
+  <section
+    class="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 py-10 md:flex-row md:items-center md:justify-between md:gap-12 md:py-14"
   >
-    <!-- LEFT: heading, tabs, text -->
-    <div class="md:col-span-7">
-      <!-- Heading -->
+    <!-- LEFT: Content -->
+    <div class="min-w-0 max-w-xl flex-1">
       <div class="page-reveal">
         <h1
           class="flex items-center gap-2 text-4xl font-medium tracking-tight md:text-5xl"
         >
           About
 
-          <span class="text-xl text-[#C4CBAF]" aria-hidden="true"> ✷ </span>
+          <span class="text-xl text-[#C4CBAF]" aria-hidden="true">✷</span>
         </h1>
 
         <!-- Tabs -->
@@ -61,17 +59,15 @@
         </div>
       </div>
 
-      <!-- Content: one lead line, then a narrower reading column -->
+      <!-- Tab content -->
       <div class="page-reveal delay-1">
         {#if selected === 'career'}
-          <p class="text-xl leading-snug text-[#F5F3ED] md:text-xl">
+          <p class="text-xl leading-snug text-[#F5F3ED]">
             I studied Computer Science, and now I spend my days asking people
             how they use things.
           </p>
 
-          <div
-            class="mt-8 space-y-5 text-base leading-relaxed text-[#E9E3DA] md:text-base"
-          >
+          <div class="mt-8 space-y-5 text-base leading-relaxed text-[#E9E3DA]">
             <p>
               I graduated from Cal State Fullerton in May 2026. Along the way I
               led
@@ -91,13 +87,11 @@
             </p>
           </div>
         {:else if selected === 'now'}
-          <p class="text-xl leading-snug text-[#F5F3ED] md:text-xl">
+          <p class="text-xl leading-snug text-[#F5F3ED]">
             Mostly yoga, songs on repeat, and Miffy.
           </p>
 
-          <div
-            class="mt-8 space-y-5 text-base leading-relaxed text-[#E9E3DA] md:text-base"
-          >
+          <div class="mt-8 space-y-5 text-base leading-relaxed text-[#E9E3DA]">
             <p>
               Outside of work I'm usually planning my next trip, listening to
               music, or picking up a new creative hobby. Lately that's yoga.
@@ -123,17 +117,15 @@
             </p>
           </div>
         {:else}
-          <p class="text-xl leading-snug text-[#F5F3ED] md:text-xl">
+          <p class="text-xl leading-snug text-[#F5F3ED]">
             A long list of things I have no idea how to do yet.
           </p>
 
-          <ul
-            class="mt-8 space-y-5 text-base leading-relaxed text-[#E9E3DA] md:text-base"
-          >
+          <ul class="mt-8 space-y-5 text-base leading-relaxed text-[#E9E3DA]">
             <li class="flex gap-4">
-              <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true">
-                ✷
-              </span>
+              <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true"
+                >✷</span
+              >
               <p>
                 Write a song, even though I can't sing or play an instrument. I
                 do have a guitar from my 20th birthday, so that's a start.
@@ -141,9 +133,9 @@
             </li>
 
             <li class="flex gap-4">
-              <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true">
-                ✷
-              </span>
+              <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true"
+                >✷</span
+              >
               <p>
                 Direct a movie, despite knowing nothing about filmmaking. In
                 high school, whenever I read a book, I'd picture the characters'
@@ -153,9 +145,9 @@
             </li>
 
             <li class="flex gap-4">
-              <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true">
-                ✷
-              </span>
+              <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true"
+                >✷</span
+              >
               <p>
                 Retire in my 30s. Realistic? Probably not. Am I going to try
                 anyway? Absolutely.
@@ -163,9 +155,9 @@
             </li>
 
             <li class="flex gap-4">
-              <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true">
-                ✷
-              </span>
+              <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true"
+                >✷</span
+              >
               <p>
                 Travel more and maybe end up in the countryside of Korea or
                 Japan one day.
@@ -176,9 +168,9 @@
       </div>
     </div>
 
-    <!-- RIGHT: photo -->
+    <!-- RIGHT: Photo (same placement as landing page) -->
     <figure
-      class="page-reveal delay-1 mx-auto mt-10 md:col-span-5 md:mx-0 md:ml-auto md:pt-2"
+      class="page-reveal delay-1 flex flex-col items-center md:ml-auto md:items-end"
     >
       <img
         src="/about-me2.jpg"
@@ -186,7 +178,7 @@
         class="reveal-photo delay-photo aspect-[4/5] w-[220px] rounded-t-[999px] rounded-b-2xl object-cover object-[50%_65%] shadow-sm transition-transform duration-300 hover:-translate-y-1 md:w-[300px]"
       />
     </figure>
-  </div>
+  </section>
 
   <Footer dark />
 </main>
@@ -204,17 +196,39 @@
     }
   }
 
+  @keyframes fade-photo {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   .page-reveal {
     opacity: 0;
     animation: fade-up 0.6s ease-out forwards;
+  }
+
+  .reveal-photo {
+    opacity: 0;
+    animation: fade-photo 0.8s ease-out forwards;
   }
 
   .delay-1 {
     animation-delay: 0.1s;
   }
 
+  .delay-photo {
+    animation-delay: 0.18s;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .page-reveal {
+    .page-reveal,
+    .reveal-photo {
       opacity: 1;
       animation: none;
     }

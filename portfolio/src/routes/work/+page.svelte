@@ -13,8 +13,7 @@
 
   const categories = [
     { label: 'experience', value: 'experience' },
-    { label: 'leadership', value: 'leadership' },
-    { label: 'technical', value: 'technical' },
+    { label: 'community and leadership', value: 'community and leadership' },
     { label: 'design', value: 'design' },
     { label: 'audio', value: 'audio' },
   ];

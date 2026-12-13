@@ -41,7 +41,7 @@ export const projects: Project[] = [
     role: 'Campus Leader',
     preview:
       'Building a stronger design community at CSUF through hands-on Figma and FigJam workshops, events, and learning experiences that reached 100+ students.',
-    category: 'leadership',
+    category: 'community and leadership',
     type: 'case-study',
   },
 
@@ -52,18 +52,7 @@ export const projects: Project[] = [
     role: 'Director & UI/UX Designer',
     preview:
       'Growing from designer to co-director of CSUF’s annual hackathon, leading 50+ organizers across teams while shaping an experience that drove a 35% year-over-year increase in project submissions.',
-    category: 'leadership',
-    type: 'case-study',
-  },
-
-  {
-    slug: 'fliq',
-    title: 'Fliq.',
-    duration: '6 Months',
-    role: 'Team Lead + Frontend Developer',
-    preview:
-      'Reimagining the nostalgic photo booth as a collaborative digital experience, while leading the team and translating playful interactions into a working product.',
-    category: 'technical',
+    category: 'community and leadership',
     type: 'case-study',
   },
 
@@ -74,7 +63,7 @@ export const projects: Project[] = [
     role: 'Webmaster',
     preview:
       'Maintaining a student-built platform while supporting the community behind it, reviewing 40+ pull requests, helping 70+ open-source contributors, and teaching students how to build for the web.',
-    category: 'technical',
+    category: 'community and leadership',
     type: 'case-study',
   },
 
@@ -85,7 +74,7 @@ export const projects: Project[] = [
     role: 'Web Development Lead',
     preview:
       'Leading a five-person development team to turn CSUF’s first student-run designathon into a digital experience built for 100+ attendees.',
-    category: 'technical',
+    category: 'community and leadership',
     type: 'case-study',
   },
 
