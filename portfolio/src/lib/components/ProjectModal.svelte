@@ -56,7 +56,11 @@
 
   <!-- Full screen on mobile; on desktop the card sizes to its content -->
   <section
-    transition:fly|global={{ y: 10, duration: reduceMotion ? 0 : 260, easing: cubicOut }}
+    transition:fly|global={{
+      y: 10,
+      duration: reduceMotion ? 0 : 260,
+      easing: cubicOut,
+    }}
     role="dialog"
     aria-modal="true"
     aria-labelledby="project-title"
@@ -102,9 +106,7 @@
           <span>{project.duration}</span>
         </div>
 
-        <p
-          class="mt-6 text-base leading-relaxed text-[#48232C]/85"
-        >
+        <p class="mt-6 text-base leading-relaxed text-[#48232C]/85">
           {project.preview}
         </p>
 
@@ -126,13 +128,16 @@
             {/each}
           </div>
 
-        <!-- Case study work in progress -->
+          <!-- Case study work in progress -->
         {:else}
-          <div class="flex items-start gap-3 text-sm text-[#48232C]/65 md:text-base">
+          <div
+            class="flex items-start gap-3 text-sm text-[#48232C]/65 md:text-base"
+          >
             <span class="mt-0.5 text-[#5E6B4E]" aria-hidden="true">✷</span>
             <p class="leading-relaxed">
-              The full case study is still taking shape. I'm putting together the
-              details, process, and thinking behind this project, so stay tuned!
+              The full case study is still taking shape. I'm putting together
+              the details, process, and thinking behind this project, so stay
+              tuned!
             </p>
           </div>
         {/if}

@@ -47,7 +47,6 @@
   }
 </script>
 
-
 <svelte:head>
   <title>
     {selectedProject
@@ -111,10 +110,7 @@
 
 <!-- Project modal -->
 {#if selectedProject}
-  <ProjectModal
-    project={selectedProject}
-    onClose={closeProject}
-  />
+  <ProjectModal project={selectedProject} onClose={closeProject} />
 {/if}
 
 <style>

@@ -69,12 +69,18 @@
       >
         <div>
           <h2
-            class="text-lg font-medium tracking-tight md:text-xl {light ? 'text-[#48232C]' : 'text-[#F5F3ED]'}"
+            class="text-lg font-medium tracking-tight md:text-xl {light
+              ? 'text-[#48232C]'
+              : 'text-[#F5F3ED]'}"
           >
             {segment.title}
           </h2>
 
-          <p class="mt-1 text-sm italic {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}">
+          <p
+            class="mt-1 text-sm italic {light
+              ? 'text-[#48232C]/65'
+              : 'text-[#D4C0AD]'}"
+          >
             {segment.guest}
           </p>
         </div>
@@ -86,7 +92,9 @@
 
       <!-- Description -->
       <p
-        class="mt-3 text-sm leading-relaxed {light ? 'text-[#48232C]/85' : 'text-[#E9E3DA]'}"
+        class="mt-3 text-sm leading-relaxed {light
+          ? 'text-[#48232C]/85'
+          : 'text-[#E9E3DA]'}"
       >
         {segment.description}
       </p>
@@ -99,14 +107,20 @@
           aria-label={isPlaying
             ? `Pause ${segment.title}`
             : `Play ${segment.title}`}
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm transition duration-200 hover:scale-105 {light ? 'bg-[#48232C] text-[#F5F3ED] hover:bg-[#5E6B4E]' : 'bg-[#C4CBAF] text-[#48232C] hover:bg-[#F5F3ED]'}"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm transition duration-200 hover:scale-105 {light
+            ? 'bg-[#48232C] text-[#F5F3ED] hover:bg-[#5E6B4E]'
+            : 'bg-[#C4CBAF] text-[#48232C] hover:bg-[#F5F3ED]'}"
         >
           {isPlaying ? 'Ⅱ' : '▶'}
         </button>
 
         <div class="flex min-w-0 flex-1 items-center gap-3">
           <!-- Current time -->
-          <span class="w-9 text-right text-xs {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}">
+          <span
+            class="w-9 text-right text-xs {light
+              ? 'text-[#48232C]/65'
+              : 'text-[#D4C0AD]'}"
+          >
             {formatTime(currentTime)}
           </span>
 
@@ -124,7 +138,9 @@
           />
 
           <!-- Duration -->
-          <span class="w-9 text-xs {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}">
+          <span
+            class="w-9 text-xs {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}"
+          >
             {duration ? formatTime(duration) : segment.duration}
           </span>
         </div>
