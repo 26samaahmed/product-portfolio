@@ -8,8 +8,8 @@
 
 <div>
   {#each projects as project}
-    <div class="mb-10">
-      <div class="mb-2 flex flex-col gap-4 md:flex-row md:items-center">
+    <div class="mb-10 grid gap-2 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-5">
         <button
           type="button"
           on:click={() => onSelect(project)}
@@ -33,19 +33,19 @@
             view
           </span>
         </button>
-      </div>
 
-      <div
-        class="flex gap-3 text-sm
-          {dark ? 'text-[#D4C0AD]' : 'text-[#725747]'}"
-      >
-        <span>{project.role}</span>
-        <span>•</span>
-        <span>{project.duration}</span>
+        <div
+          class="mt-1 flex flex-wrap gap-x-3 text-sm
+            {dark ? 'text-[#D4C0AD]' : 'text-[#725747]'}"
+        >
+          <span>{project.role}</span>
+          <span>•</span>
+          <span>{project.duration}</span>
+        </div>
       </div>
 
       <p
-        class="mt-2 max-w-4xl leading-relaxed
+        class="leading-relaxed md:col-span-7
           {dark ? 'text-[#E9E3DA]' : 'text-[#4F504A]'}"
       >
         {project.preview}

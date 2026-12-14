@@ -19,76 +19,81 @@
   <Header dark />
 
   <section
-    class="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 py-10 md:flex-row md:items-center md:justify-between md:gap-12 md:py-14"
+    class="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center py-10 md:py-14"
   >
-    <!-- LEFT -->
-    <div class="max-w-3xl flex-1">
-      <!-- Heading -->
-      <h1
-        class="group reveal delay-1 flex items-center gap-3 text-5xl font-medium leading-tight tracking-tight"
-      >
-        <span>Hi, I'm Sama Ahmed</span>
-
-        <span
-          class="inline-flex translate-y-[1px] items-center text-2xl text-[#C4CBAF] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110 md:text-3xl"
-          aria-hidden="true"
+    <!-- HERO: text + photo -->
+    <div
+      class="flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-12"
+    >
+      <!-- LEFT -->
+      <div class="max-w-3xl flex-1">
+        <!-- Heading -->
+        <h1
+          class="group reveal delay-1 flex items-center gap-3 text-5xl font-medium leading-tight tracking-tight"
         >
-          ✷
-        </span>
-      </h1>
+          <span>Hi, I'm Sama Ahmed</span>
 
-      <!-- Bio -->
-      <div class="reveal delay-2 mt-8 max-w-2xl">
-        <p class="text-xl text-[#F5F3ED] md:text-2xl">
-          UX Researcher at
-          <span class="font-medium text-[#C4CBAF]"> LPL Financial </span>
-        </p>
+          <span
+            class="inline-flex translate-y-[1px] items-center text-2xl text-[#C4CBAF] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110 md:text-3xl"
+            aria-hidden="true"
+          >
+            ✷
+          </span>
+        </h1>
 
-        <p class="mt-2 text-base italic text-[#D4C0AD] md:text-lg">
-          collecting miffy things & watching way too many k-dramas
-        </p>
+        <!-- Bio -->
+        <div class="reveal delay-2 mt-8 max-w-2xl">
+          <p class="text-xl text-[#F5F3ED] md:text-2xl">
+            UX Researcher at
+            <span class="font-medium text-[#C4CBAF]"> LPL Financial </span>
+          </p>
+
+          <p class="mt-2 text-base italic text-[#D4C0AD] md:text-lg">
+            collecting miffy things & watching way too many k-dramas
+          </p>
+        </div>
+
+        <!-- Main Links -->
+        <div class="reveal delay-3 mt-10 flex flex-wrap gap-4">
+          <PrimaryLink href="/work" label="My Work" dark>
+            <span
+              slot="icon-right"
+              class="transition-transform duration-200 group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </PrimaryLink>
+
+          <PrimaryLink href="/about-me" label="About Me" dark>
+            <span
+              slot="icon-right"
+              class="transition-transform duration-200 group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </PrimaryLink>
+        </div>
       </div>
 
-      <!-- Main Links -->
-      <div class="reveal delay-3 mt-10 flex flex-wrap gap-4">
-        <PrimaryLink href="/work" label="Selected Work" dark>
-          <span
-            slot="icon-left"
-            class="transition-transform duration-200 group-hover:-translate-x-1"
-          >
-            ←
-          </span>
-        </PrimaryLink>
+      <!-- RIGHT -->
+      <div class="flex flex-col items-center md:ml-auto md:items-end">
+        <!-- Photo (arch, no border) -->
+        <img
+          src="/about-me.jpg"
+          alt="Sama Ahmed graduation"
+          class="reveal-photo delay-photo aspect-[4/5] w-[220px] rounded-t-[999px] rounded-b-2xl object-cover object-[50%_65%] shadow-sm transition-transform duration-300 hover:-translate-y-1 md:w-[300px]"
+        />
 
-        <PrimaryLink href="/about-me" label="About" dark>
-          <span
-            slot="icon-right"
-            class="transition-transform duration-200 group-hover:translate-x-1"
-          >
-            →
-          </span>
-        </PrimaryLink>
-      </div>
-    </div>
+        <!-- Location -->
+        <div class="reveal delay-4 mt-4 flex items-center gap-2">
+          <span class="h-px w-5 bg-[#C4CBAF]"></span>
 
-    <!-- RIGHT -->
-    <div class="flex flex-col items-center md:ml-auto md:items-end">
-      <!-- Photo (arch, no border) -->
-      <img
-        src="/about-me.jpg"
-        alt="Sama Ahmed graduation"
-        class="reveal-photo delay-photo aspect-[4/5] w-[220px] rounded-t-[999px] rounded-b-2xl object-cover object-[50%_65%] shadow-sm transition-transform duration-300 hover:-translate-y-1 md:w-[300px]"
-      />
+          <p class="text-xs tracking-wide text-[#D4C0AD] italic">
+            based in irvine + san diego
+          </p>
 
-      <!-- Location -->
-      <div class="reveal delay-4 mt-4 flex items-center gap-2">
-        <span class="h-px w-5 bg-[#C4CBAF]"></span>
-
-        <p class="text-xs tracking-wide text-[#D4C0AD] italic">
-          based in irvine + san diego
-        </p>
-
-        <span class="text-xs text-[#C4CBAF]">✷</span>
+          <span class="text-xs text-[#C4CBAF]">✷</span>
+        </div>
       </div>
     </div>
   </section>

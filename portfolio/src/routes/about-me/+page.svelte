@@ -29,7 +29,7 @@
         <h1
           class="flex items-center gap-2 text-4xl font-medium tracking-tight md:text-5xl"
         >
-          About
+          About Me
 
           <span class="text-xl text-[#C4CBAF]" aria-hidden="true">✷</span>
         </h1>
@@ -59,9 +59,18 @@
         </div>
       </div>
 
-      <!-- Tab content -->
-      <div class="page-reveal delay-1">
-        {#if selected === 'career'}
+      <!--
+        All three tabs share ONE grid cell, so the box is always as tall as the
+        longest tab. Switching tabs just cross-fades; nothing moves or resizes.
+      -->
+      <div class="page-reveal delay-1 grid">
+        <!-- CAREER -->
+        <div
+          class="col-start-1 row-start-1 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none
+            {selected === 'career'
+            ? 'visible opacity-100'
+            : 'invisible opacity-0'}"
+        >
           <p class="text-xl leading-snug text-[#F5F3ED]">
             I studied Computer Science, and now I spend my days asking people
             how they use things.
@@ -86,7 +95,15 @@
               app that puts our design team's AI resources in one place.
             </p>
           </div>
-        {:else if selected === 'now'}
+        </div>
+
+        <!-- NOW -->
+        <div
+          class="col-start-1 row-start-1 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none
+            {selected === 'now'
+            ? 'visible opacity-100'
+            : 'invisible opacity-0'}"
+        >
           <p class="text-xl leading-snug text-[#F5F3ED]">
             Mostly yoga, songs on repeat, and Miffy.
           </p>
@@ -116,7 +133,15 @@
               learning patience and trusting the process.
             </p>
           </div>
-        {:else}
+        </div>
+
+        <!-- SOMEDAY -->
+        <div
+          class="col-start-1 row-start-1 transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none
+            {selected === 'someday'
+            ? 'visible opacity-100'
+            : 'invisible opacity-0'}"
+        >
           <p class="text-xl leading-snug text-[#F5F3ED]">
             A long list of things I have no idea how to do yet.
           </p>
@@ -164,7 +189,7 @@
               </p>
             </li>
           </ul>
-        {/if}
+        </div>
       </div>
     </div>
 

@@ -10,13 +10,13 @@
       external: true,
     },
     {
-      name: 'Email',
-      link: 'mailto:ssama5336@gmail.com',
+      name: 'Gallery',
+      link: '/gallery',
       external: false,
     },
     {
-      name: 'Gallery',
-      link: '/gallery',
+      name: 'Email',
+      link: 'mailto:ssama5336@gmail.com',
       external: false,
     },
     {
@@ -52,27 +52,31 @@
       `;
 </script>
 
-<p
-  class="mb-6 text-center text-sm {dark ? 'text-[#D4C0AD]' : 'text-[#77786F]'}"
->
-  © 2026 Sama Ahmed ☁︎
-</p>
-
-<div class="mx-auto mb-1 w-full max-w-4xl md:max-w-5xl">
+<!-- One divider, then a single row: copyright left, links right -->
+<footer class="mx-auto w-full max-w-5xl">
   <div class="h-px {dark ? 'bg-[#F5F3ED]/15' : 'bg-[#DEDDD4]'}"></div>
-</div>
 
-<div
-  class="flex w-full flex-wrap justify-center gap-x-8 gap-y-4 py-6 md:gap-x-32"
->
-  {#each paths as path}
-    <a
-      href={path.link}
-      class={linkClasses}
-      target={path.external ? '_blank' : undefined}
-      rel={path.external ? 'noreferrer' : undefined}
+  <div
+    class="flex flex-col items-center gap-5 py-6 md:flex-row md:justify-between"
+  >
+    <p class="text-sm {dark ? 'text-[#D4C0AD]' : 'text-[#77786F]'}">
+      © 2026 Sama Ahmed ☁︎
+    </p>
+
+    <nav
+      class="flex flex-wrap justify-center gap-x-8 gap-y-3"
+      aria-label="Footer links"
     >
-      {path.name}
-    </a>
-  {/each}
-</div>
+      {#each paths as path}
+        <a
+          href={path.link}
+          class={linkClasses}
+          target={path.external ? '_blank' : undefined}
+          rel={path.external ? 'noreferrer' : undefined}
+        >
+          {path.name}
+        </a>
+      {/each}
+    </nav>
+  </div>
+</footer>

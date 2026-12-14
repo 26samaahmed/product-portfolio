@@ -72,6 +72,26 @@
     },
   ];
 
+  // Fade each image in once it has actually loaded (instead of popping in)
+  function fadeIn(node: HTMLImageElement) {
+    const show = () =>
+      requestAnimationFrame(() => {
+        node.dataset.loaded = 'true';
+      });
+
+    if (node.complete && node.naturalWidth > 0) {
+      show();
+    } else {
+      node.addEventListener('load', show, { once: true });
+    }
+
+    return {
+      destroy() {
+        node.removeEventListener('load', show);
+      },
+    };
+  }
+
   type Design = (typeof designs)[number];
   type Photo = (typeof photos)[number];
 
@@ -116,13 +136,9 @@
 >
   <Header dark />
 
-  <div class="mx-auto w-full max-w-6xl flex-1 pt-14 pb-20">
+  <div class="mx-auto w-full max-w-5xl flex-1 pt-14 pb-20">
     <!-- Intro -->
     <section class="page-reveal">
-      <p class="mb-3 text-sm italic text-[#D4C0AD]">
-        a little corner for things I capture + create
-      </p>
-
       <h1
         class="flex items-center gap-2 text-4xl font-medium tracking-tight md:text-5xl"
       >
@@ -135,6 +151,10 @@
           ✷
         </span>
       </h1>
+
+      <p class="mt-2 text-sm italic text-[#D4C0AD] md:text-base">
+        a little corner for things I capture + create
+      </p>
 
       <!-- Tabs -->
       <div class="mt-8 flex gap-8">
@@ -177,9 +197,10 @@
                 aria-label={`View ${photo.alt}`}
               >
                 <img
+                  use:fadeIn
                   src={photo.src}
                   alt={photo.alt}
-                  class="h-auto w-full transition-opacity duration-300 group-hover:opacity-90"
+                  class="h-auto w-full opacity-0 transition-opacity duration-700 ease-out data-[loaded=true]:opacity-100 group-hover:opacity-90 group-hover:duration-300 motion-reduce:transition-none"
                   loading="lazy"
                 />
               </button>
@@ -211,9 +232,10 @@
                 <!-- Design image -->
                 <div class="overflow-hidden rounded-xl">
                   <img
+                    use:fadeIn
                     src={design.src}
                     alt={design.alt}
-                    class="h-auto w-full transition-transform duration-300 group-hover:scale-[1.01]"
+                    class="h-auto w-full opacity-0 transition-[opacity,transform] duration-700 ease-out data-[loaded=true]:opacity-100 group-hover:scale-[1.01] motion-reduce:transition-none"
                     loading="lazy"
                   />
                 </div>
