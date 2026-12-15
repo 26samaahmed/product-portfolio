@@ -7,6 +7,18 @@
 <svelte:head>
   <title>Sama Ahmed's Portfolio</title>
 
+  <!-- Arabic web font for the greeting -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin="anonymous"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
   <meta
     name="description"
     content="Sama Ahmed — UX researcher and builder creating thoughtful digital experiences."
@@ -27,11 +39,15 @@
     >
       <!-- LEFT -->
       <div class="max-w-3xl flex-1">
-        <!-- Heading -->
+        <!-- Heading (hover for the translation) -->
         <h1
+          title="Marhaba (مرحبا) means “hello” in Arabic"
           class="group reveal delay-1 flex items-center gap-3 text-5xl font-medium leading-tight tracking-tight"
         >
-          <span>Hi, I'm Sama Ahmed</span>
+          <span
+            ><span class="arabic text-[1.05em]" lang="ar" dir="rtl">مرحبا</span
+            >, I'm Sama Ahmed</span
+          >
 
           <span
             class="inline-flex translate-y-[1px] items-center text-2xl text-[#C4CBAF] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110 md:text-3xl"
@@ -41,15 +57,16 @@
           </span>
         </h1>
 
-        <!-- Bio -->
+        <!-- Bio: job title + one-line subtitle -->
         <div class="reveal delay-2 mt-8 max-w-2xl">
           <p class="text-xl text-[#F5F3ED] md:text-2xl">
             UX Researcher at
             <span class="font-medium text-[#C4CBAF]"> LPL Financial </span>
           </p>
 
-          <p class="mt-2 text-base italic text-[#D4C0AD] md:text-lg">
-            collecting miffy things & watching way too many k-dramas
+          <p class="mt-2 text-base text-[#E9E3DA]">
+            I interview financial advisors to find where workflows get
+            frustrating.
           </p>
         </div>
 
@@ -102,6 +119,11 @@
 </main>
 
 <style>
+  .arabic {
+    font-family:
+      'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Geeza Pro', sans-serif;
+  }
+
   @keyframes fade-up {
     from {
       opacity: 0;

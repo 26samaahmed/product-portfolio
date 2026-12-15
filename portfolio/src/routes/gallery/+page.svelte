@@ -207,7 +207,9 @@
   <Footer dark />
 </main>
 
-<!-- PHOTO LIGHTBOX -->
+<!-- PHOTO LIGHTBOX
+     Clicking anywhere on the dark area closes it (including empty space next to
+     the photo). Only a click on the photo itself is ignored. -->
 {#if selectedPhoto}
   <div
     class="fixed inset-0 z-50 flex items-center justify-center bg-[#2A1318]/95 p-5 md:p-10"
@@ -221,7 +223,6 @@
       role="dialog"
       aria-modal="true"
       aria-label={selectedPhoto.alt}
-      onclick={(event) => event.stopPropagation()}
     >
       <!-- Close -->
       <div class="mb-4 flex justify-end">
@@ -247,6 +248,7 @@
           src={selectedPhoto.src}
           alt={selectedPhoto.alt}
           class="mx-auto max-h-[82vh] w-auto max-w-full object-contain"
+          onclick={(event) => event.stopPropagation()}
         />
       </div>
     </div>
