@@ -3,6 +3,7 @@
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import Tab from '$lib/components/Tab.svelte';
+  import PhotoStack from '$lib/components/PhotoStack.svelte';
 
   type Photo = {
     src: string;
@@ -61,28 +62,6 @@
       };
     }
   });
-
-  // Fade images in once they have loaded
-  function fadeIn(node: HTMLImageElement) {
-    const show = () =>
-      requestAnimationFrame(() => {
-        node.dataset.loaded = 'true';
-      });
-
-    if (node.complete) {
-      show();
-    } else {
-      node.addEventListener('load', show, { once: true });
-      node.addEventListener('error', show, { once: true });
-    }
-
-    return {
-      destroy() {
-        node.removeEventListener('load', show);
-        node.removeEventListener('error', show);
-      },
-    };
-  }
 
   function openPhoto(photo: Photo) {
     selectedPhoto = photo;
@@ -155,46 +134,9 @@
 
     {#key activeGallery}
       <section class="gallery-reveal mt-10">
-        {#if activeGallery === 'lens'}
-          <p
-            class="mb-10 max-w-4xl text-base leading-relaxed text-[#E9E3DA] md:text-lg"
-          >
-            getting more into capturing the little details, places, and moments
-            around me through my Kodak digicam.
-          </p>
-        {:else}
-          <p
-            class="mb-10 max-w-3xl text-base leading-relaxed text-[#E9E3DA] md:text-lg"
-          >
-            little snapshots with the people who make my life memorable.
-          </p>
-        {/if}
-
         <!-- Photo Gallery -->
         {#if activePhotos.length > 0}
-          <div
-            class="mx-auto grid max-w-5xl grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2"
-            aria-label={activeGallery === 'lens'
-              ? 'Photography gallery'
-              : 'Photos with friends'}
-          >
-            {#each activePhotos as photo}
-              <button
-                type="button"
-                class="group block w-full cursor-pointer overflow-hidden"
-                onclick={() => openPhoto(photo)}
-                aria-label={`View ${photo.alt}`}
-              >
-                <img
-                  use:fadeIn
-                  src={photo.src}
-                  alt={photo.alt}
-                  class="h-auto w-full opacity-0 transition-opacity duration-700 ease-out data-[loaded=true]:opacity-100 group-hover:opacity-90 group-hover:duration-300 motion-reduce:transition-none"
-                  loading="lazy"
-                />
-              </button>
-            {/each}
-          </div>
+          <PhotoStack photos={activePhotos} onopen={openPhoto} />
         {:else}
           <p class="text-sm italic text-[#D4C0AD]">
             a little collection is coming soon...
