@@ -7,7 +7,7 @@ export const projects: Project[] = [
     duration: 'Present',
     role: 'UX Researcher',
     preview:
-      'Researching how financial advisors navigate complex product workflows, while exploring new ways to turn user needs into better experiences, tools, and product decisions.',
+      'Analyzing feedback from financial advisors to find where workflows get frustrating and how to improve their experience.',
     category: 'experience',
     type: 'case-study',
   },
@@ -15,7 +15,7 @@ export const projects: Project[] = [
   {
     slug: 'titan-radio',
     title: 'Titan Radio',
-    duration: '5 Months',
+    duration: 'Spring 2026',
     role: 'Web Design Intern',
     preview:
       'Redesigning how students discover DJs, stories, and past content for CSUF’s student-run radio station, from rethinking key pages to building a semester archive.',
@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     slug: 'lpl-financial-intern',
     title: 'LPL Financial',
-    duration: '10 Weeks',
+    duration: 'Summer 2025',
     role: 'UX Research Intern',
     preview:
       'Turning usability friction into product direction for a platform serving 30,000+ financial advisors through heuristic evaluation, research synthesis, and cross-functional collaboration.',
@@ -37,7 +37,7 @@ export const projects: Project[] = [
   {
     slug: 'figma',
     title: 'Figma',
-    duration: '5 Months',
+    duration: 'Spring 2026',
     role: 'Campus Leader',
     preview:
       'Building a stronger design community at CSUF through hands-on Figma and FigJam workshops, events, and learning experiences that reached 100+ students.',
@@ -48,7 +48,7 @@ export const projects: Project[] = [
   {
     slug: 'fullyhacks',
     title: 'FullyHacks',
-    duration: '3 Years',
+    duration: 'Fall 2023 - Spring 2026',
     role: 'Director & UI/UX Designer',
     preview:
       'Growing from designer to co-director of CSUF’s annual hackathon, leading 50+ organizers across teams while shaping an experience that drove a 35% year-over-year increase in project submissions.',
@@ -59,7 +59,7 @@ export const projects: Project[] = [
   {
     slug: 'acm',
     title: 'acmcsuf.com',
-    duration: '1 Year',
+    duration: 'Fall 2024 - Spring 2025',
     role: 'Webmaster',
     preview:
       'Maintaining a student-built platform while supporting the community behind it, reviewing 40+ pull requests, helping 70+ open-source contributors, and teaching students how to build for the web.',
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   {
     slug: 'fullybeyond',
     title: 'FullyBeyond',
-    duration: '7 Months',
+    duration: 'Summer 2024 - Fall 2024',
     role: 'Web Development Lead',
     preview:
       'Leading a five-person development team to turn CSUF’s first student-run designathon into a digital experience built for 100+ attendees.',

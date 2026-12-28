@@ -59,7 +59,7 @@
 >
   <Header dark />
 
-  <div class="mx-auto w-full max-w-5xl flex-1 pt-14 pb-14">
+  <div class="mx-auto w-full max-w-5xl flex-1 pt-20 pb-14">
     <!-- Heading -->
     <div class="page-reveal">
       <h1

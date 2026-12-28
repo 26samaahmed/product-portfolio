@@ -2,6 +2,7 @@
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import PrimaryLink from '$lib/components/PrimaryLink.svelte';
+  import HoppingStar from '$lib/components/HoppingStar.svelte';
 </script>
 
 <svelte:head>
@@ -42,26 +43,26 @@
         <!-- Heading (hover for the translation) -->
         <h1
           title="Marhaba (مرحبا) means “hello” in Arabic"
-          class="group reveal delay-1 flex items-center gap-3 text-5xl font-medium leading-tight tracking-tight"
+          class="reveal delay-1 relative z-10 flex items-center gap-3 text-5xl font-medium leading-tight tracking-tight"
         >
           <span
             ><span class="arabic text-[1.05em]" lang="ar" dir="rtl">مرحبا</span
             >, I'm Sama Ahmed</span
           >
 
-          <span
-            class="inline-flex translate-y-[1px] items-center text-2xl text-[#C4CBAF] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110 md:text-3xl"
-            aria-hidden="true"
-          >
-            ✷
-          </span>
+          <HoppingStar />
         </h1>
 
         <!-- Bio: job title + one-line subtitle -->
         <div class="reveal delay-2 mt-8 max-w-2xl">
           <p class="text-xl text-[#F5F3ED] md:text-2xl">
             UX Researcher at
-            <span class="font-medium text-[#C4CBAF]"> LPL Financial </span>
+            <span
+              data-hop="title"
+              class="inline-block font-medium text-[#C4CBAF]"
+            >
+              LPL Financial
+            </span>
           </p>
 
           <p class="mt-2 text-base text-[#E9E3DA]">
@@ -72,14 +73,16 @@
 
         <!-- Main Links -->
         <div class="reveal delay-3 mt-10 flex flex-wrap gap-4">
-          <PrimaryLink href="/work" label="My Work" dark>
-            <span
-              slot="icon-right"
-              class="transition-transform duration-200 group-hover:translate-x-1"
-            >
-              →
-            </span>
-          </PrimaryLink>
+          <span data-hop="cta" class="inline-flex">
+            <PrimaryLink href="/work" label="My Work" dark>
+              <span
+                slot="icon-right"
+                class="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </PrimaryLink>
+          </span>
 
           <PrimaryLink href="/about-me" label="About Me" dark>
             <span
@@ -106,10 +109,8 @@
           <span class="h-px w-5 bg-[#C4CBAF]"></span>
 
           <p class="text-xs tracking-wide text-[#D4C0AD] italic">
-            based in irvine + san diego
+            based in irvine & san diego
           </p>
-
-          <span class="text-xs text-[#C4CBAF]">✷</span>
         </div>
       </div>
     </div>
