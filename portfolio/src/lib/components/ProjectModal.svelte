@@ -5,6 +5,7 @@
 
   import type { Project } from '$lib/types';
   import AudioPlayer from '$lib/components/AudioPlayer.svelte';
+  import CaseStudySlides from '$lib/components/CaseStudySlides.svelte';
   import { audioSegments } from '$lib/data/audioSegments';
 
   export let project: Project;
@@ -86,62 +87,66 @@
       </button>
     </header>
 
-    <!-- Scrollable content -->
-    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-      <div class="px-6 pb-10 pt-6 md:px-10 md:pb-12 md:pt-8">
-        <!-- Project introduction -->
-        <h1
-          id="project-title"
-          class="flex flex-wrap items-center gap-3 text-3xl font-medium tracking-tight md:text-4xl"
-        >
-          {project.title}
-          <span class="text-xl text-[#5E6B4E]" aria-hidden="true">✷</span>
-        </h1>
-
-        <div
-          class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#48232C]/65"
-        >
-          <span>{project.role}</span>
-          <span class="text-[#5E6B4E]">•</span>
-          <span>{project.duration}</span>
-        </div>
-
-        <p class="mt-6 text-base leading-relaxed text-[#48232C]/85">
-          {project.preview}
-        </p>
-
-        <div class="my-9 h-px bg-[#48232C]/15"></div>
-
-        <!-- Audio project -->
-        {#if project.type === 'audio'}
-          <div>
-            <p class="mb-6 text-sm italic text-[#48232C]/65">
-              a little something to listen to ↓
-            </p>
-
-            {#each audioSegments as segment, index}
-              <AudioPlayer {segment} onPlay={handleAudioPlay} light />
-
-              {#if index < audioSegments.length - 1}
-                <div class="ml-12 h-px bg-[#48232C]/10 md:ml-16"></div>
-              {/if}
-            {/each}
-          </div>
-
-          <!-- Case study work in progress -->
-        {:else}
-          <div
-            class="flex items-start gap-3 text-sm text-[#48232C]/65 md:text-base"
+    {#if project.type !== 'audio' && project.caseStudy?.length}
+      <CaseStudySlides {project} />
+    {:else}
+      <!-- Scrollable content -->
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div class="px-6 pb-10 pt-6 md:px-10 md:pb-12 md:pt-8">
+          <!-- Project introduction -->
+          <h1
+            id="project-title"
+            class="flex flex-wrap items-center gap-3 text-3xl font-medium tracking-tight md:text-4xl"
           >
-            <span class="mt-0.5 text-[#5E6B4E]" aria-hidden="true">✷</span>
-            <p class="leading-relaxed">
-              The full case study is still taking shape. I'm putting together
-              the details, process, and thinking behind this project, so stay
-              tuned!
-            </p>
+            {project.title}
+            <span class="text-xl text-[#5E6B4E]" aria-hidden="true">✷</span>
+          </h1>
+
+          <div
+            class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#48232C]/65"
+          >
+            <span>{project.role}</span>
+            <span class="text-[#5E6B4E]">•</span>
+            <span>{project.duration}</span>
           </div>
-        {/if}
+
+          <p class="mt-6 text-base leading-relaxed text-[#48232C]/85">
+            {project.preview}
+          </p>
+
+          <div class="my-9 h-px bg-[#48232C]/15"></div>
+
+          <!-- Audio project -->
+          {#if project.type === 'audio'}
+            <div>
+              <p class="mb-6 text-sm italic text-[#48232C]/65">
+                a little something to listen to ↓
+              </p>
+
+              {#each audioSegments as segment, index}
+                <AudioPlayer {segment} onPlay={handleAudioPlay} light />
+
+                {#if index < audioSegments.length - 1}
+                  <div class="ml-12 h-px bg-[#48232C]/10 md:ml-16"></div>
+                {/if}
+              {/each}
+            </div>
+
+            <!-- Case study work in progress -->
+          {:else}
+            <div
+              class="flex items-start gap-3 text-sm text-[#48232C]/65 md:text-base"
+            >
+              <span class="mt-0.5 text-[#5E6B4E]" aria-hidden="true">✷</span>
+              <p class="leading-relaxed">
+                The full case study is still taking shape. I'm putting together
+                the details, process, and thinking behind this project, so stay
+                tuned!
+              </p>
+            </div>
+          {/if}
+        </div>
       </div>
-    </div>
+    {/if}
   </section>
 </div>

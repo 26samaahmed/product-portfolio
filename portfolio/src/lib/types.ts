@@ -8,9 +8,16 @@ export type Project = {
   image?: string;
   category: string;
   type: 'case-study' | 'audio';
+  caseStudy?: CaseStudySlide[];
 };
 
 export type Button = {
   name: string;
   link: string;
+};
+
+export type CaseStudySlide = {
+  question: string;
+  answer: string;
+  image?: { src: string; alt: string };
 };

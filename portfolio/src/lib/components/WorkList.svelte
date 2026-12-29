@@ -10,9 +10,9 @@
 <div class="group/list -my-3.5">
   {#each projects as project, index}
     <div
-      class="group relative grid gap-3 py-3.5 transition-opacity duration-300 md:grid-cols-[22rem_1fr] md:gap-10 motion-reduce:transition-none group-hover/list:opacity-50 hover:!opacity-100"
+      class="group relative grid gap-3 py-3.5 transition-opacity duration-300 md:grid-cols-[24rem_1fr] md:gap-10 motion-reduce:transition-none group-hover/list:opacity-50 hover:!opacity-100"
     >
-      <!-- Left: number, title, role + duration -->
+      <!-- Left: number, title, role + dates -->
       <div class="flex gap-4">
         <span
           class="w-6 shrink-0 pt-2 text-sm {dark
@@ -30,24 +30,12 @@
             type="button"
             on:click={() => onSelect(project)}
             aria-haspopup="dialog"
-            class="inline-flex w-fit items-center gap-3 text-left text-2xl transition-colors duration-200 after:absolute after:inset-0 after:content-['']
+            class="cursor-pointer text-left text-2xl underline decoration-[#C4CBAF]/30 decoration-1 underline-offset-[6px] transition-colors duration-200 after:absolute after:inset-0 after:content-[''] group-hover:decoration-[#C4CBAF]
               {dark
               ? 'text-[#F5F3ED] group-hover:text-[#C4CBAF]'
               : 'text-[#292B27] group-hover:text-[#35483A]'}"
           >
-            <span
-              class="transition-transform duration-200 group-hover:translate-x-1"
-            >
-              {project.title}
-            </span>
-
-            <span
-              class="text-sm italic opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 [@media(hover:none)]:opacity-60
-              {dark ? 'text-[#D4C0AD]' : 'text-[#783D46]'}"
-              aria-hidden="true"
-            >
-              view
-            </span>
+            {project.title}
           </button>
 
           <div
@@ -56,17 +44,7 @@
           >
             <span>{project.role}</span>
             <span aria-hidden="true">•</span>
-            <span class="inline-flex items-center gap-1.5">
-              {#if project.duration === 'Present'}
-                <span
-                  class="h-1.5 w-1.5 rounded-full {dark
-                    ? 'bg-[#C4CBAF]'
-                    : 'bg-[#35483A]'}"
-                  aria-hidden="true"
-                ></span>
-              {/if}
-              {project.duration}
-            </span>
+            <span>{project.duration}</span>
           </div>
         </div>
       </div>
