@@ -8,7 +8,10 @@
 
   type Photo = { src: string; alt: string };
 
-  let { photos, onopen }: {
+  let {
+    photos,
+    onopen,
+  }: {
     photos: Photo[];
     onopen: (photo: Photo) => void;
   } = $props();
@@ -25,8 +28,7 @@
   const tilts = [-5, 4, -2, 6, -4];
   const nudges = [-14, 12, -6, 16, -10];
 
-  const depthOf = (i: number) =>
-    (i - index + photos.length) % photos.length;
+  const depthOf = (i: number) => (i - index + photos.length) % photos.length;
 
   function resting(i: number) {
     const depth = depthOf(i);
@@ -121,21 +123,21 @@
       >
         <div class="relative flex max-h-full max-w-full">
           <button
-          type="button"
-          class="pointer-events-auto flex max-h-full max-w-full cursor-pointer overflow-hidden rounded-sm shadow-lg shadow-black/30"
-          onclick={shuffleNext}
-          tabindex={top ? 0 : -1}
-          aria-hidden={!top}
-          aria-label={`${photo.alt}. Show the next photo`}
-        >
-          <img
-            src={near ? photo.src : undefined}
-            fetchpriority={top ? 'high' : 'auto'}
-            alt={photo.alt}
-            class="max-h-[min(48vh,26rem)] min-h-0 max-w-full object-contain"
-            decoding="async"
-          />
-        </button>
+            type="button"
+            class="pointer-events-auto flex max-h-full max-w-full cursor-pointer overflow-hidden rounded-sm shadow-lg shadow-black/30"
+            onclick={shuffleNext}
+            tabindex={top ? 0 : -1}
+            aria-hidden={!top}
+            aria-label={`${photo.alt}. Show the next photo`}
+          >
+            <img
+              src={near ? photo.src : undefined}
+              fetchpriority={top ? 'high' : 'auto'}
+              alt={photo.alt}
+              class="max-h-[min(48vh,26rem)] min-h-0 max-w-full object-contain"
+              decoding="async"
+            />
+          </button>
 
           {#if top && moving === null}
             <button
@@ -163,7 +165,9 @@
     {/each}
   </div>
 
-  <div class="flex w-[88%] max-w-[32rem] items-center justify-between text-sm text-[#D4C0AD]">
+  <div
+    class="flex w-[88%] max-w-[32rem] items-center justify-between text-sm text-[#D4C0AD]"
+  >
     <button
       type="button"
       class="cursor-pointer hover:text-[#F5F3ED]"
@@ -185,6 +189,5 @@
     >
       next
     </button>
-
   </div>
 </div>
