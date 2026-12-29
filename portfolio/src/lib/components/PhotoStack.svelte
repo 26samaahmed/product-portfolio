@@ -1,24 +1,32 @@
+<script module lang="ts">
+  // Lives outside the component, so it survives switching tabs
+  const remembered = new Map<string, number>();
+</script>
+
 <script lang="ts">
   import { tick } from 'svelte';
 
   type Photo = { src: string; alt: string };
 
-  let {
-    photos,
-    onopen,
-  }: {
+  let { photos, onopen }: {
     photos: Photo[];
     onopen: (photo: Photo) => void;
   } = $props();
 
-  let index = $state(0);
+  // Pick up where this gallery was left
+  let index = $state(remembered.get(photos[0]?.src) ?? 0);
+
+  $effect(() => {
+    remembered.set(photos[0]?.src, index);
+  });
   let moving = $state<number | null>(null);
   let cards: HTMLDivElement[] = [];
 
   const tilts = [-5, 4, -2, 6, -4];
   const nudges = [-14, 12, -6, 16, -10];
 
-  const depthOf = (i: number) => (i - index + photos.length) % photos.length;
+  const depthOf = (i: number) =>
+    (i - index + photos.length) % photos.length;
 
   function resting(i: number) {
     const depth = depthOf(i);
@@ -103,13 +111,16 @@
   <div class="relative h-[min(48vh,26rem)] w-[88%] max-w-xl">
     {#each photos as photo, i (photo.src)}
       {@const top = i === index}
+      {@const depth = depthOf(i)}
+      {@const near = depth <= 5 || depth >= photos.length - 2}
 
       <div
         bind:this={cards[i]}
         class="pointer-events-none absolute inset-0 flex items-center justify-center"
         style={cardStyle(i)}
       >
-        <button
+        <div class="relative flex max-h-full max-w-full">
+          <button
           type="button"
           class="pointer-events-auto flex max-h-full max-w-full cursor-pointer overflow-hidden rounded-sm shadow-lg shadow-black/30"
           onclick={shuffleNext}
@@ -118,17 +129,41 @@
           aria-label={`${photo.alt}. Show the next photo`}
         >
           <img
-            src={photo.src}
+            src={near ? photo.src : undefined}
+            fetchpriority={top ? 'high' : 'auto'}
             alt={photo.alt}
             class="max-h-[min(48vh,26rem)] min-h-0 max-w-full object-contain"
-            loading={i < 5 ? 'eager' : 'lazy'}
+            decoding="async"
           />
         </button>
+
+          {#if top && moving === null}
+            <button
+              type="button"
+              class="pointer-events-auto absolute top-2 right-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#2A1318]/70 text-[#F5F3ED] hover:bg-[#2A1318]"
+              onclick={() => onopen(photo)}
+              aria-label={`View ${photo.alt} full size`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+            </button>
+          {/if}
+        </div>
       </div>
     {/each}
   </div>
 
-  <div class="flex items-center gap-6 text-sm text-[#D4C0AD]">
+  <div class="flex w-[88%] max-w-[32rem] items-center justify-between text-sm text-[#D4C0AD]">
     <button
       type="button"
       class="cursor-pointer hover:text-[#F5F3ED]"
@@ -151,13 +186,5 @@
       next
     </button>
 
-    <button
-      type="button"
-      class="cursor-pointer text-[#C4CBAF] underline underline-offset-4"
-      onclick={() => onopen(photos[index])}
-      disabled={moving !== null}
-    >
-      view full size
-    </button>
   </div>
 </div>

@@ -149,9 +149,7 @@
   <Footer dark />
 </main>
 
-<!-- PHOTO LIGHTBOX
-     Clicking anywhere on the dark area closes it (including empty space next to
-     the photo). Only a click on the photo itself is ignored. -->
+
 {#if selectedPhoto}
   <div
     class="fixed inset-0 z-50 flex items-center justify-center bg-[#2A1318]/95 p-5 md:p-10"
