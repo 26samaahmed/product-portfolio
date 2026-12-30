@@ -106,7 +106,7 @@
           <span class="h-px w-5 bg-[#C4CBAF]"></span>
 
           <p class="text-xs tracking-wide text-[#D4C0AD] italic">
-            based in irvine & san diego
+            based in Irvine & San Diego, CA
           </p>
         </div>
       </div>
