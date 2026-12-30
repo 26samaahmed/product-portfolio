@@ -4,25 +4,37 @@
   import Tab from '$lib/components/Tab.svelte';
 
   let selected = 'career';
+  let flipped = false;
 
   // One photo per tab
   const photos = [
     {
       tab: 'career',
+      date: 'may 16, 2026',
+      note: 'One of the many pictures I took for grad photos.',
       src: '/about-me2.jpg',
       alt: 'Sama Ahmed sitting at a café table beside an olive tree',
     },
     {
       tab: 'now',
+      date: 'dec 23, 2026',
+      note: 'First visit to Hotel del Coronado to see the Christmas lights.',
       src: '/about-me3.jpg',
       alt: 'Sama Ahmed in front of a building strung with lights at night',
     },
     {
       tab: 'someday',
+      date: 'dec 25, 2025',
+      note: 'Christmas in Seoul.',
       src: '/about-me4.jpg',
       alt: 'Sama Ahmed outside a traditional Korean house',
     },
   ];
+
+  // Switching tabs shows the front of the next photo
+  $: (selected, (flipped = false));
+
+  $: story = photos.find((photo) => photo.tab === selected) ?? photos[0];
 </script>
 
 <svelte:head>
@@ -38,7 +50,6 @@
 >
   <Header dark />
 
-  <!-- Match landing page layout -->
   <section
     class="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 py-10 md:flex-row md:items-center md:justify-between md:gap-12 md:py-14"
   >
@@ -78,10 +89,7 @@
         </div>
       </div>
 
-      <!--
-        All three tabs share ONE grid cell, so the box is always as tall as the
-        longest tab. Switching tabs just cross-fades; nothing moves or resizes.
-      -->
+      <!-- All tabs share one grid cell -->
       <div class="page-reveal delay-1 grid">
         <!-- CAREER -->
         <div
@@ -111,6 +119,17 @@
               started as an intern in summer 2025 and joined full-time in July
               2026. My favorite part is being client-facing and hearing
               firsthand what works and what doesn't.
+
+              <a
+                href="/work"
+                class="group ml-1 inline-flex items-center gap-1 whitespace-nowrap text-[#C4CBAF] decoration-[#C4CBAF] transition-colors hover:text-[#F5F3ED]"
+              >
+                See my work
+                <span
+                  class="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true">→</span
+                >
+              </a>
             </p>
           </div>
         </div>
@@ -195,35 +214,44 @@
       </div>
     </div>
 
-    <!-- RIGHT: Photos stacked in one spot, cross-fading with the tabs -->
+    <!-- RIGHT: Photos -->
     <figure
       class="page-reveal delay-1 flex flex-col items-center md:ml-auto md:items-end"
     >
-      <div
-        class="grid w-[220px] transition-transform duration-300 hover:-translate-y-1 md:w-[300px]"
+      <button
+        type="button"
+        class="card block aspect-[4/5] w-[220px] cursor-pointer md:w-[300px]"
+        onclick={() => (flipped = !flipped)}
+        aria-label={flipped
+          ? `${story.date}. ${story.note} Flip back to the photo`
+          : `${story.alt}. Flip for the story`}
       >
-        {#each photos as photo}
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            aria-hidden={selected !== photo.tab}
-            class="col-start-1 row-start-1 aspect-[4/5] w-full rounded-t-[999px] rounded-b-2xl object-cover object-[50%_65%] shadow-sm transition-opacity duration-500 ease-out motion-reduce:transition-none
-              {selected === photo.tab ? 'opacity-100' : 'opacity-0'}"
-          />
-        {/each}
-      </div>
+        <span class="inner relative block h-full w-full" class:flipped>
+          <!-- Front -->
+          <span class="face absolute inset-0 grid">
+            {#each photos as photo}
+              <img
+                src={photo.src}
+                alt=""
+                class="col-start-1 row-start-1 h-full min-h-0 w-full rounded-t-[999px] rounded-b-2xl object-cover object-[50%_65%] shadow-sm transition-opacity duration-500 ease-out motion-reduce:transition-none
+                  {selected === photo.tab ? 'opacity-100' : 'opacity-0'}"
+              />
+            {/each}
+          </span>
 
-      <a href="/work" class="group mt-4 flex items-center gap-2">
-        <span
-          class="text-xs tracking-wide text-[#D4C0AD] italic underline decoration-[#C4CBAF] underline-offset-4 group-hover:text-[#F5F3ED]"
-        >
-          see my work
+          <!-- Back -->
+          <span
+            class="face back absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-t-[999px] rounded-b-2xl bg-[#F5F3ED] px-6 text-center text-[#48232C]"
+          >
+            <span class="text-2xl" aria-hidden="true">✷</span>
+            <span class="text-xs italic">{story.date}</span>
+            <span class="text-base leading-relaxed">{story.note}</span>
+          </span>
         </span>
-        <span
-          class="text-xs text-[#C4CBAF] transition-transform duration-500 group-hover:rotate-180 motion-reduce:transition-none"
-          aria-hidden="true">✷</span
-        >
-      </a>
+      </button>
+
+      <!-- Animated star hint -->
+      <span class="photo-hint" aria-hidden="true">✷</span>
     </figure>
   </section>
 
@@ -231,6 +259,66 @@
 </main>
 
 <style>
+  .card {
+    perspective: 1000px;
+  }
+
+  .inner {
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+  }
+
+  .inner.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .back {
+    transform: rotateY(180deg);
+  }
+
+  .photo-hint {
+    display: inline-block;
+    margin-top: 12px;
+    color: #c4cbaf;
+    font-size: 17px;
+    animation: gentle-hop 2.8s ease-in-out infinite;
+  }
+
+  @keyframes gentle-hop {
+    0%,
+    75%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    82% {
+      transform: translateY(-7px) rotate(12deg);
+    }
+
+    89% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    94% {
+      transform: translateY(-3px) rotate(-6deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inner {
+      transition: none;
+    }
+
+    .photo-hint {
+      animation: none;
+    }
+  }
+
   @keyframes fade-up {
     from {
       opacity: 0;
