@@ -74,10 +74,6 @@
           ✷
         </span>
       </h1>
-
-      <p class="mt-2 text-sm italic text-[#D4C0AD] md:text-base">
-        a mix of research, leadership, design, and things I've built
-      </p>
     </div>
 
     <!-- Tabs -->
