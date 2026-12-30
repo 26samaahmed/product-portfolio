@@ -51,7 +51,7 @@
       });
     }
 
-    const duration = 3000;
+    const duration = 3400;
     trip = star.animate(frames, { duration, fill: 'forwards' });
 
     // Each target dips as the star lands on it
@@ -73,8 +73,14 @@
 
   onMount(() => {
     // Wait for the page's entrance animations to finish
-    const timer = setTimeout(hop, 400);
-    const reset = () => trip?.cancel();
+    const timer = setTimeout(hop, 500);
+    // Phones fire "resize" when the address bar hides, so only react to width
+    let width = window.innerWidth;
+    const reset = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      trip?.cancel();
+    };
     window.addEventListener('resize', reset);
 
     return () => {

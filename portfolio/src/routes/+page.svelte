@@ -43,14 +43,11 @@
         <!-- Heading (hover for the translation) -->
         <h1
           title="Marhaba (مرحبا) means “hello” in Arabic"
-          class="reveal delay-1 relative z-10 flex items-center gap-3 text-5xl font-medium leading-tight tracking-tight"
+          class="reveal delay-1 relative z-10 text-4xl font-medium md:text-5xl leading-tight tracking-tight"
         >
-          <span
-            ><span class="arabic text-[1.05em]" lang="ar" dir="rtl">مرحبا</span
-            >, I'm Sama Ahmed</span
-          >
-
-          <HoppingStar />
+          <span class="arabic text-[1.05em]" lang="ar" dir="rtl">مرحبا</span>,
+          I'm Sama
+          <span class="whitespace-nowrap">Ahmed <HoppingStar /></span>
         </h1>
 
         <!-- Bio: job title + one-line subtitle -->

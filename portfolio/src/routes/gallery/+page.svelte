@@ -26,6 +26,8 @@
     { src: '/photo-gallery/image12.jpg', alt: 'Photo 12' },
     { src: '/photo-gallery/image13.jpg', alt: 'Photo 13' },
     { src: '/photo-gallery/image14.jpg', alt: 'Photo 14' },
+    { src: '/photo-gallery/image15.jpg', alt: 'Photo 15' },
+    { src: '/photo-gallery/image16.jpg', alt: 'Photo 16' },
   ];
 
   // Photos with friends and people
@@ -42,6 +44,12 @@
     { src: '/people-gallery/people10.jpg', alt: 'A candid moment' },
     { src: '/people-gallery/people11.jpg', alt: 'A memory with friends' },
     { src: '/people-gallery/people12.jpg', alt: 'A day worth remembering' },
+    { src: '/people-gallery/people13.jpg', alt: 'A group photo' },
+    { src: '/people-gallery/people14.jpg', alt: 'A candid moment' },
+    { src: '/people-gallery/people15.jpg', alt: 'A memory with friends' },
+    { src: '/people-gallery/people16.jpg', alt: 'A day worth remembering' },
+    { src: '/people-gallery/people17.jpg', alt: 'A memory with friends' },
+    { src: '/people-gallery/people18.jpg', alt: 'A day worth remembering' },
   ];
 
   let activeGallery = $state<'lens' | 'people'>('lens');
