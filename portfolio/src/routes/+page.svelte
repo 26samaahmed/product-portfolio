@@ -63,8 +63,8 @@
           </p>
 
           <p class="mt-2 text-base text-[#E9E3DA]">
-            I interview financial advisors to find where workflows get
-            frustrating.
+            I love talking with advisors to bridge the gap between what is and
+            what could be
           </p>
         </div>
 
