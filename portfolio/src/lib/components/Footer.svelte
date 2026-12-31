@@ -59,7 +59,7 @@
   <div
     class="flex flex-col items-center gap-5 py-6 md:flex-row md:justify-between"
   >
-    <p class="text-sm {dark ? 'text-[#D4C0AD]' : 'text-[#77786F]'}">© 2027</p>
+    <p class="text-sm {dark ? 'text-[#D4C0AD]' : 'text-[#77786F]'}">© 2027 Sama Ahmed</p>
 
     <nav
       class="flex flex-wrap justify-center gap-x-8 gap-y-3"
