@@ -1,8 +1,12 @@
 <script lang="ts">
-  import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import PrimaryLink from '$lib/components/PrimaryLink.svelte';
   import HoppingStar from '$lib/components/HoppingStar.svelte';
+
+  const stats = [
+    { value: '30,000+', label: 'advisors on the platform' },
+    { value: '10+', label: 'usability issues found' },
+    { value: '50+', label: 'hackathon organizers led' },
+  ];
 </script>
 
 <svelte:head>
@@ -27,10 +31,8 @@
 </svelte:head>
 
 <main
-  class="font-portfolio flex min-h-screen flex-col bg-[#48232C] p-4 pt-1 text-[#F5F3ED]"
+  class="font-portfolio flex flex-1 flex-col bg-[#48232C] p-4 pt-0 text-[#F5F3ED]"
 >
-  <Header dark />
-
   <section
     class="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center py-10 md:py-14"
   >
@@ -50,7 +52,7 @@
           <span class="whitespace-nowrap">Ahmed <HoppingStar /></span>
         </h1>
 
-        <!-- Bio: job title + one-line subtitle -->
+        <!-- Bio: job title, one-line subtitle, numbers -->
         <div class="reveal delay-2 mt-8 max-w-2xl">
           <p class="text-xl text-[#F5F3ED] md:text-2xl">
             UX Researcher at
@@ -63,32 +65,25 @@
           </p>
 
           <p class="mt-2 text-base text-[#E9E3DA]">
-            I love talking with advisors to bridge the gap between what is and
-            what could be
+            I turn thousands of pieces of advisor feedback into clearer, better
+            products.
           </p>
-        </div>
-
-        <!-- Main Links -->
-        <div class="reveal delay-3 mt-10 flex flex-wrap gap-4">
-          <span data-hop="cta" class="inline-flex">
-            <PrimaryLink href="/work" label="My Work" dark>
-              <span
-                slot="icon-right"
-                class="transition-transform duration-200 group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </PrimaryLink>
-          </span>
-
-          <PrimaryLink href="/about-me" label="About Me" dark>
-            <span
-              slot="icon-right"
-              class="transition-transform duration-200 group-hover:translate-x-1"
-            >
-              →
-            </span>
-          </PrimaryLink>
+          <ul
+            class="mt-10 flex max-w-[26rem] flex-wrap justify-between gap-x-6 gap-y-6"
+          >
+            {#each stats as stat}
+              <li>
+                <span
+                  class="mb-3 block h-5 w-8 rounded-t-full border border-b-0 border-[#C4CBAF]/60"
+                  aria-hidden="true"
+                ></span>
+                <p class="text-2xl text-[#C4CBAF]">
+                  <span data-hop="stat" class="inline-block">{stat.value}</span>
+                </p>
+                <p class="mt-1 text-xs text-[#D4C0AD]">{stat.label}</p>
+              </li>
+            {/each}
+          </ul>
         </div>
       </div>
 
@@ -162,10 +157,6 @@
 
   .delay-2 {
     animation-delay: 0.15s;
-  }
-
-  .delay-3 {
-    animation-delay: 0.25s;
   }
 
   .delay-photo {

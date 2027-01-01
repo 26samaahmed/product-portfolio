@@ -1,6 +1,5 @@
 <script lang="ts">
   import { fade, fly } from 'svelte/transition';
-  import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import Tab from '$lib/components/Tab.svelte';
   import PhotoStack from '$lib/components/PhotoStack.svelte';
@@ -95,14 +94,12 @@
   />
 </svelte:head>
 
-<svelte:window on:keydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown} />
 
 <main
-  class="font-portfolio flex min-h-screen flex-col bg-[#48232C] p-4 pt-1 text-[#F5F3ED]"
+  class="font-portfolio flex flex-1 flex-col bg-[#48232C] p-4 pt-0 text-[#F5F3ED]"
 >
-  <Header dark />
-
-  <div class="mx-auto w-full max-w-5xl flex-1 pt-14 pb-20">
+  <div class="mx-auto w-full max-w-5xl flex-1 pt-14 pb-6 md:pt-24">
     <!-- Intro -->
     <section class="page-reveal">
       <h1
@@ -117,10 +114,6 @@
           ✷
         </span>
       </h1>
-
-      <p class="mt-2 text-sm italic text-[#D4C0AD] md:text-base">
-        a collection of things worth keeping
-      </p>
 
       <!-- Tabs -->
       <div class="mt-8 flex flex-wrap gap-8">
@@ -141,7 +134,7 @@
     </section>
 
     {#key activeGallery}
-      <section class="gallery-reveal mt-10">
+      <section class="gallery-reveal mt-6 md:[zoom:0.8]">
         <!-- Photo Gallery -->
         {#if activePhotos.length > 0}
           <PhotoStack photos={activePhotos} onopen={openPhoto} />

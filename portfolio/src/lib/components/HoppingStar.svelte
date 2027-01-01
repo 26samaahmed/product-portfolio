@@ -11,19 +11,20 @@
 
     const home = star.getBoundingClientRect();
 
-    const targets = ['title', 'cta'].map(
-      (name) => document.querySelector<HTMLElement>(`[data-hop="${name}"]`)!,
-    );
+    // LPL Financial first, then each number from left to right
+    const targets = [
+      ...document.querySelectorAll<HTMLElement>('[data-hop="title"]'),
+      ...document.querySelectorAll<HTMLElement>('[data-hop="stat"]'),
+    ];
 
-    // Sit on top of the job's company name, then on the button's corner
-    const spots = targets.map((target, i) => {
+    const spots = targets.map((target) => {
       const box = target.getBoundingClientRect();
-      const x = i === 0 ? box.left + box.width / 2 : box.right - 8;
       return {
-        x: x - home.left - home.width / 2,
+        x: box.left + box.width / 2 - home.left - home.width / 2,
         y: box.top - home.top - home.height * 0.75,
       };
     });
+    spots.push({ x: 0, y: 0 }); // back beside your name
 
     const at = (x: number, y: number, turn: number) =>
       `translate(${x}px, ${y}px) rotate(${turn}deg)`;
@@ -43,16 +44,8 @@
       from = to;
     });
 
-    // Two small bounces on the button to say "click here"
-    for (const lift of [14, 0, 8, 0]) {
-      frames.push({
-        transform: at(from.x, from.y - lift, 540),
-        easing: 'ease-in-out',
-      });
-    }
-
-    const duration = 3400;
-    trip = star.animate(frames, { duration, fill: 'forwards' });
+    const duration = 4000;
+    trip = star.animate(frames, { duration });
 
     // Each target dips as the star lands on it
     targets.forEach((target, i) => {
@@ -73,7 +66,7 @@
 
   onMount(() => {
     // Wait for the page's entrance animations to finish
-    const timer = setTimeout(hop, 500);
+    const timer = setTimeout(hop, 900);
     // Phones fire "resize" when the address bar hides, so only react to width
     let width = window.innerWidth;
     const reset = () => {

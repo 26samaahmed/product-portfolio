@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import Tab from '$lib/components/Tab.svelte';
 
@@ -8,13 +7,31 @@
 
   // One photo per tab
   const photos = [
-    { tab: 'career', date: 'may 16, 2026', note: 'One of the many pictures I took for grad photos.', src: '/about-me2.jpg', alt: 'Sama Ahmed in her graduation stole at Cal State Fullerton' },
-    { tab: 'now', date: 'dec 23, 2026', note: 'First visit to Hotel del Coronado to see the Christmas lights.', src: '/about-me3.jpg', alt: 'Sama Ahmed in front of a building strung with lights at night' },
-    { tab: 'someday', date: 'dec 25, 2025', note: 'Christmas in Seoul.', src: '/about-me4.jpg', alt: 'Sama Ahmed outside a traditional Korean house' },
+    {
+      tab: 'career',
+      date: 'may 16, 2026',
+      note: 'One of the many pictures I took for grad photos.',
+      src: '/about-me2.jpg',
+      alt: 'Sama Ahmed in her graduation stole at Cal State Fullerton',
+    },
+    {
+      tab: 'now',
+      date: 'dec 23, 2026',
+      note: 'First visit to Hotel del Coronado to see the Christmas lights.',
+      src: '/about-me3.jpg',
+      alt: 'Sama Ahmed in front of a building strung with lights at night',
+    },
+    {
+      tab: 'someday',
+      date: 'dec 25, 2025',
+      note: 'Christmas in Seoul.',
+      src: '/about-me4.jpg',
+      alt: 'Sama Ahmed outside a traditional Korean house',
+    },
   ];
 
   // Switching tabs shows the front of the next photo
-  $: selected, (flipped = false);
+  $: (selected, (flipped = false));
 
   $: story = photos.find((photo) => photo.tab === selected) ?? photos[0];
 </script>
@@ -28,13 +45,11 @@
 </svelte:head>
 
 <main
-  class="font-portfolio flex min-h-screen flex-col bg-[#48232C] p-4 pt-1 text-[#F5F3ED]"
+  class="font-portfolio flex flex-1 flex-col bg-[#48232C] p-4 pt-0 text-[#F5F3ED]"
 >
-  <Header dark />
-
   <!-- Match landing page layout -->
   <section
-    class="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 py-10 md:flex-row md:items-center md:justify-between md:gap-12 md:py-14"
+    class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 pt-14 pb-14 md:flex-row md:items-start md:justify-between md:gap-12 md:pt-24"
   >
     <!-- LEFT: Content -->
     <div class="min-w-0 max-w-xl flex-1">
@@ -48,7 +63,7 @@
         </h1>
 
         <!-- Tabs -->
-        <div class="mt-6 mb-10 flex flex-wrap gap-8">
+        <div class="mt-8 mb-10 flex flex-wrap gap-8">
           <Tab
             label="career"
             active={selected === 'career'}
@@ -86,9 +101,9 @@
         >
           <p class="text-base leading-relaxed text-[#E9E3DA]">
             I have a bachelor's in Computer Science, and now I'm a UX Researcher
-            on the advisor feedback team, where I often analyze feedback from our
-            advisors to improve their experience.
-            </p>
+            on the advisor feedback team, where I often analyze feedback from
+            our advisors to improve their experience.
+          </p>
 
           <div class="mt-5 space-y-5 text-base leading-relaxed text-[#E9E3DA]">
             <p>
@@ -101,10 +116,10 @@
 
             <p>
               At
-              <span class="font-medium text-[#C4CBAF]">LPL Financial</span>,
-              I started as an intern in summer 2025 and joined full-time in July
-              2026. My favorite part is being client-facing and hearing firsthand
-              what works and what doesn't.
+              <span class="font-medium text-[#C4CBAF]">LPL Financial</span>, I
+              started as an intern in summer 2025 and joined full-time in July
+              2026. My favorite part is being client-facing and hearing
+              firsthand what works and what doesn't.
 
               <a
                 href="/work"
@@ -130,8 +145,8 @@
           <div class="mt-0 space-y-5 text-base leading-relaxed text-[#E9E3DA]">
             <p>
               Outside of work, I'm usually planning my next trip, listening to
-              music, or trying to be active in some way. Lately, that's badminton
-              and hiking.
+              music, or trying to be active in some way. Lately, that's
+              badminton and hiking.
             </p>
 
             <p>
@@ -156,7 +171,7 @@
         >
           <p class="text-base leading-relaxed text-[#E9E3DA]">
             Things I'd love to do someday.
-            </p>
+          </p>
 
           <ul class="mt-5 space-y-3 text-base leading-relaxed text-[#E9E3DA]">
             <li class="flex gap-4">
@@ -164,9 +179,9 @@
                 >✷</span
               >
               <p>
-                Cover a song, even though I can't play an instrument. I do have a
-                guitar from my 20th birthday, so that's at least a start.
-            </p>
+                Cover a song, even though I can't play an instrument. I do have
+                a guitar from my 20th birthday, so that's at least a start.
+              </p>
             </li>
 
             <li class="flex gap-4">
@@ -176,16 +191,14 @@
               <p>
                 Be fluent in a third language (hopefully Korean). One goal is to
                 be able to watch k-dramas while multitasking.
-            </p>
+              </p>
             </li>
 
             <li class="flex gap-4">
               <span class="mt-1.5 text-sm text-[#C4CBAF]" aria-hidden="true"
                 >✷</span
               >
-              <p>
-                Retire in my 30s or 40s. Realistic? I want to believe so.
-            </p>
+              <p>Retire in my 30s or 40s. Realistic? I want to believe so.</p>
             </li>
 
             <li class="flex gap-4">
@@ -200,7 +213,6 @@
           </ul>
         </div>
       </div>
-
     </div>
 
     <!-- RIGHT: Photos stacked in one spot, cross-fading with the tabs -->

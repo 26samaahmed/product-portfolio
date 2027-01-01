@@ -1,5 +1,13 @@
 <script lang="ts">
-  export let dark = false;
+  import { page } from '$app/state';
+
+  let { dark = false } = $props();
+
+  const links = [
+    { name: 'work', href: '/work' },
+    { name: 'about', href: '/about-me' },
+    { name: 'gallery', href: '/gallery' },
+  ];
 
   const socials = [
     {
@@ -13,23 +21,53 @@
   ];
 </script>
 
-<header class="flex w-full items-center justify-between px-4 py-4">
-  <!-- Home / Moon -->
-  <a
-    href="/"
-    aria-label="Sama Ahmed home"
-    class="group inline-flex items-center justify-center transition-colors duration-300
-      {dark
-      ? 'text-[#F5F3ED] hover:text-[#C4CBAF]'
-      : 'text-[#292B27] hover:text-[#35483A]'}"
-  >
-    <span
-      class="inline-block text-4xl transition-transform duration-300 ease-out group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transform-none"
-      aria-hidden="true"
+<header
+  class="flex w-full flex-wrap items-center justify-between gap-y-3 px-4 py-4"
+>
+  <div class="flex items-center gap-8">
+    <!-- Home / Moon -->
+    <a
+      href="/"
+      aria-label="Sama Ahmed home"
+      class="group inline-flex items-center justify-center transition-colors duration-300
+        {dark
+        ? 'text-[#F5F3ED] hover:text-[#C4CBAF]'
+        : 'text-[#292B27] hover:text-[#35483A]'}"
     >
-      ⏾
-    </span>
-  </a>
+      <span
+        class="inline-block text-4xl transition-transform duration-300 ease-out group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transform-none"
+        aria-hidden="true"
+      >
+        ⏾
+      </span>
+    </a>
+
+    <!-- Page links -->
+    <nav class="flex items-center gap-6" aria-label="Main">
+      {#each links as link}
+        {@const active = page.url.pathname.startsWith(link.href)}
+        <a
+          href={link.href}
+          aria-current={active ? 'page' : undefined}
+          class="group relative pb-1 text-lg transition-colors duration-300
+            {dark
+            ? active
+              ? 'text-[#C4CBAF]'
+              : 'text-[#D4C0AD] hover:text-[#F5F3ED]'
+            : active
+              ? 'text-[#35483A]'
+              : 'text-[#77786F] hover:text-[#35483A]'}"
+        >
+          {link.name}
+          <span
+            class="absolute -bottom-1 left-0 h-[1.5px] w-full origin-left transition-transform duration-500 ease-out
+              {dark ? 'bg-[#C4CBAF]' : 'bg-[#35483A]'}
+              {active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}"
+          ></span>
+        </a>
+      {/each}
+    </nav>
+  </div>
 
   <!-- Social icons -->
   <nav class="flex items-center gap-6" aria-label="Social links">

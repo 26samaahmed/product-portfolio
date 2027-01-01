@@ -1,8 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
-
-  import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import ProjectList from '$lib/components/WorkList.svelte';
   import ProjectModal from '$lib/components/ProjectModal.svelte';
@@ -55,11 +53,9 @@
 </svelte:head>
 
 <main
-  class="font-portfolio flex min-h-screen flex-col bg-[#48232C] p-4 pt-1 text-[#F5F3ED]"
+  class="font-portfolio flex flex-1 flex-col bg-[#48232C] p-4 pt-0 text-[#F5F3ED]"
 >
-  <Header dark />
-
-  <div class="mx-auto w-full max-w-5xl flex-1 pt-20 pb-14">
+  <div class="mx-auto w-full max-w-5xl flex-1 pt-14 pb-14 md:pt-24">
     <!-- Heading -->
     <div class="page-reveal">
       <h1

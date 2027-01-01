@@ -1,6 +1,7 @@
 <script lang="ts">
   import '../app.css';
   import CustomCursor from '$lib/components/CustomCursor.svelte';
+  import Header from '$lib/components/Header.svelte';
 
   let { children } = $props();
 </script>
@@ -16,4 +17,11 @@
 </svelte:head>
 
 <CustomCursor />
-{@render children?.()}
+
+<div class="font-portfolio flex min-h-screen flex-col bg-[#48232C]">
+  <div class="px-4 pt-1">
+    <Header dark />
+  </div>
+
+  {@render children?.()}
+</div>

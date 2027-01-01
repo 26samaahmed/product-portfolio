@@ -1,7 +1,5 @@
 <script lang="ts">
   import { page } from '$app/state';
-
-  import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import AudioPlayer from '$lib/components/AudioPlayer.svelte';
 
@@ -34,10 +32,8 @@
 </svelte:head>
 
 <main
-  class="font-portfolio flex min-h-screen flex-col bg-[#4B302E] p-4 pt-1 text-[#F5F3ED]"
+  class="font-portfolio flex flex-1 flex-col bg-[#48232C] p-4 pt-0 text-[#F5F3ED]"
 >
-  <Header dark />
-
   {#if project}
     <div class="mx-auto w-full max-w-5xl flex-1 pt-14 pb-20">
       <!-- Project header -->
