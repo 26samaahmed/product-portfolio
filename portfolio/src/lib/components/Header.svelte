@@ -6,7 +6,7 @@
   const links = [
     { name: 'work', href: '/work' },
     { name: 'about', href: '/about-me' },
-    { name: 'gallery', href: '/gallery' },
+    { name: 'shelf', href: '/shelf' },
   ];
 
   const socials = [

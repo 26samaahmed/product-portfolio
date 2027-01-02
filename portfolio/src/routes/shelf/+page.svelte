@@ -4,6 +4,9 @@
   import Tab from '$lib/components/Tab.svelte';
   import PhotoStack from '$lib/components/PhotoStack.svelte';
 
+  import { top2026, allTime } from '$lib/data/favorites';
+  import { songs } from '$lib/data/songs';
+
   type Photo = {
     src: string;
     alt: string;
@@ -51,8 +54,18 @@
     { src: '/people-gallery/people18.jpg', alt: 'A day worth remembering' },
   ];
 
-  let activeGallery = $state<'lens' | 'people'>('lens');
+  let activeGallery = $state<'lens' | 'people' | 'screen' | 'songs'>('lens');
   let selectedPhoto = $state<Photo | null>(null);
+
+  let period = $state<'2026' | 'all'>('2026');
+  const shows = $derived(period === '2026' ? top2026 : allTime);
+
+  // Nudge a poster's crop: '0%' shows its left side, '100%' its right
+  const focus: Record<string, string> = {
+    '100 Days of Deception': '70% 50%',
+    'Four Hands, Two Sonatas': '72% 28%',
+    Soulmate: '85% 50%',
+  };
 
   const activePhotos = $derived(
     activeGallery === 'lens' ? photos : peoplePhotos,
@@ -86,11 +99,11 @@
 </script>
 
 <svelte:head>
-  <title>Gallery — Sama Ahmed</title>
+  <title>Shelf — Sama Ahmed</title>
 
   <meta
     name="description"
-    content="A collection of little moments, places, and people worth remembering."
+    content="Photos, people, movies, shows, and songs worth keeping."
   />
 </svelte:head>
 
@@ -105,7 +118,7 @@
       <h1
         class="flex items-center gap-2 text-4xl font-medium tracking-tight md:text-5xl"
       >
-        Gallery
+        Shelf
 
         <span
           class="inline-flex text-lg text-[#C4CBAF] md:text-xl"
@@ -130,20 +143,98 @@
           onClick={() => (activeGallery = 'people')}
           dark
         />
+
+        <Tab
+          label="on screen"
+          active={activeGallery === 'screen'}
+          onClick={() => (activeGallery = 'screen')}
+          dark
+        />
+
+        <Tab
+          label="on repeat"
+          active={activeGallery === 'songs'}
+          onClick={() => (activeGallery = 'songs')}
+          dark
+        />
       </div>
     </section>
 
     {#key activeGallery}
-      <section class="gallery-reveal mt-6 md:[zoom:0.8]">
-        <!-- Photo Gallery -->
-        {#if activePhotos.length > 0}
+      {#if activeGallery === 'screen'}
+        <section class="gallery-reveal mt-10">
+          <div
+            class="mb-8 inline-flex rounded-full bg-[#F5F3ED]/10 p-1"
+            role="group"
+            aria-label="Time period"
+          >
+            {#each [['2026', '2026'], ['all', 'all time']] as [value, label]}
+              <button
+                type="button"
+                aria-pressed={period === value}
+                onclick={() => (period = value as '2026' | 'all')}
+                class="cursor-pointer rounded-full px-4 py-1 text-xs transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C4CBAF]
+                  {period === value
+                  ? 'bg-[#F5F3ED] text-[#48232C]'
+                  : 'text-[#D4C0AD] hover:text-[#F5F3ED]'}"
+              >
+                {label}
+              </button>
+            {/each}
+          </div>
+          <ul class="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5">
+            {#each shows as item (item.title)}
+              <li class="group text-center">
+                <div
+                  class="rounded-t-full rounded-b-2xl border border-[#C4CBAF]/50 p-1.5 transition-transform duration-300 group-hover:-translate-y-1"
+                >
+                  <img
+                    src={item.image}
+                    alt=""
+                    style:object-position={focus[item.title] ?? 'center'}
+                    class="aspect-[2/3] w-full rounded-t-full rounded-b-xl object-cover sepia-[.25] saturate-[.8] transition duration-300 group-hover:sepia-0 group-hover:saturate-100"
+                  />
+                </div>
+                <p class="mt-2 text-sm leading-snug">{item.title}</p>
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {:else if activeGallery === 'songs'}
+        <section class="gallery-reveal mt-10">
+          <ol class="grid gap-x-12 md:grid-cols-2">
+            {#each songs as song, i}
+              <li class="border-b border-[#F5F3ED]/10">
+                <a
+                  href={`https://open.spotify.com/track/${song.id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="group flex items-baseline gap-5 py-4"
+                >
+                  <span class="text-sm text-[#C4CBAF]">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-lg group-hover:text-[#C4CBAF]">
+                      {song.title}
+                    </span>
+                    <span class="block text-sm text-[#D4C0AD]"
+                      >{song.artist}</span
+                    >
+                  </span>
+                  <span class="text-sm text-[#D4C0AD]" aria-hidden="true"
+                    >↗</span
+                  >
+                </a>
+              </li>
+            {/each}
+          </ol>
+        </section>
+      {:else}
+        <section class="gallery-reveal mt-6 md:[zoom:0.8]">
           <PhotoStack photos={activePhotos} onopen={openPhoto} />
-        {:else}
-          <p class="text-sm italic text-[#D4C0AD]">
-            a little collection is coming soon...
-          </p>
-        {/if}
-      </section>
+        </section>
+      {/if}
     {/key}
   </div>
 
