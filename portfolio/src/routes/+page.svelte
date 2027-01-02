@@ -3,13 +3,9 @@
   import HoppingStar from '$lib/components/HoppingStar.svelte';
 
   const stats = [
-    {
-      value: '30,000+',
-      label: 'advisors on the platform',
-      color: 'bg-[#F5F3ED]',
-    },
-    { value: '10+', label: 'usability issues found', color: 'bg-[#C4CBAF]' },
-    { value: '50+', label: 'hackathon organizers led', color: 'bg-[#D4C0AD]' },
+    { value: '10+', label: 'usability issues uncovered' },
+    { value: '60+', label: 'teammates I’m building for' },
+    { value: '50+', label: 'hackathon organizers led' },
   ];
 </script>
 
@@ -73,14 +69,13 @@
             products.
           </p>
 
-          <ul class="mt-10 flex flex-wrap gap-6 pl-1">
+          <ul class="mt-10 flex divide-x divide-[#C4CBAF]/30">
             {#each stats as stat}
-              <li
-                data-hop="stat"
-                class="flex h-32 w-28 flex-col items-center justify-end rounded-t-full rounded-b-2xl border border-[#C4CBAF]/60 bg-[#F5F3ED]/5 px-2 pb-4 text-center outline outline-1 outline-offset-4 outline-[#C4CBAF]/2 transition-transform duration-300 hover:-translate-y-1"
-              >
-                <p class="text-2xl text-[#F5F3ED]">{stat.value}</p>
-                <p class="mt-1 text-[11px] leading-tight text-[#D4C0AD]">
+              <li class="w-28 px-4 first:pl-0 sm:w-36 sm:px-6">
+                <p class="text-3xl text-[#C4CBAF]">
+                  <span data-hop="stat" class="inline-block">{stat.value}</span>
+                </p>
+                <p class="mt-1 text-xs leading-snug text-[#D4C0AD]">
                   {stat.label}
                 </p>
               </li>

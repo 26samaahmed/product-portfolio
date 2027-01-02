@@ -47,6 +47,7 @@
     const duration = 4000;
     trip = star.animate(frames, { duration });
 
+    // Each target gets bumped down, springs up and flashes as the star lands
     // Each target dips as the star lands on it
     targets.forEach((target, i) => {
       target.animate(

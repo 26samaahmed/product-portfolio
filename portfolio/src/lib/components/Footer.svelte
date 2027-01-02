@@ -57,7 +57,7 @@
     class="flex flex-col items-center gap-5 py-6 md:flex-row md:justify-between"
   >
     <p class="text-sm {dark ? 'text-[#D4C0AD]' : 'text-[#77786F]'}">
-      © 2027 Sama Ahmed
+      © {new Date().getFullYear()} Sama Ahmed
     </p>
 
     <nav

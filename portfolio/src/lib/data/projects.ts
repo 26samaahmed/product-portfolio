@@ -10,32 +10,6 @@ export const projects: Project[] = [
       'Analyzing feedback from financial advisors to find where workflows get frustrating and how to improve their experience.',
     category: 'experience',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need to exist?',
-        answer: 'Draft: what problem or need started it?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: who were the people, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: what did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, planning, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision and why I made it.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what came out of it, and any feedback.',
-      },
-    ],
   },
 
   {
@@ -47,32 +21,6 @@ export const projects: Project[] = [
       'Redesigning how students discover DJs, stories, and past content for CSUF’s student-run radio station, from rethinking key pages to building a semester archive.',
     category: 'experience',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need a redesign?',
-        answer: 'Draft: what made DJs, stories and past content hard to find?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: which students, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: which pages did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision about the pages or the semester archive.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what shipped, and any feedback.',
-      },
-    ],
   },
 
   {
@@ -84,32 +32,6 @@ export const projects: Project[] = [
       'Turning usability friction into product direction for a platform serving 30,000+ financial advisors through heuristic evaluation, research synthesis, and cross-functional collaboration.',
     category: 'experience',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need to exist?',
-        answer: 'Draft: what problem or need started it?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: who were the people, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: what did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, planning, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision and why I made it.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what came out of it, and any feedback.',
-      },
-    ],
   },
 
   {
@@ -121,69 +43,17 @@ export const projects: Project[] = [
       'Building a stronger design community at CSUF through hands-on Figma and FigJam workshops, events, and learning experiences that reached 100+ students.',
     category: 'community and leadership',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need to exist?',
-        answer: 'Draft: what problem or need started it?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: who were the people, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: what did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, planning, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision and why I made it.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what came out of it, and any feedback.',
-      },
-    ],
   },
 
   {
     slug: 'fullyhacks',
     title: 'FullyHacks',
     duration: 'Fall 2023 – Spring 2026',
-    role: 'Director & UI/UX Designer',
+    role: 'Co-Director & UI/UX Designer',
     preview:
       'Growing from designer to co-director of CSUF’s annual hackathon, leading 50+ organizers across teams while shaping an experience that drove a 35% year-over-year increase in project submissions.',
     category: 'community and leadership',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need to exist?',
-        answer: 'Draft: what problem or need started it?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: who were the people, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: what did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, planning, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision and why I made it.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what came out of it, and any feedback.',
-      },
-    ],
   },
 
   {
@@ -195,32 +65,6 @@ export const projects: Project[] = [
       'Maintaining a student-built platform while supporting the community behind it, reviewing 40+ pull requests, helping 70+ open-source contributors, and teaching students how to build for the web.',
     category: 'community and leadership',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need to exist?',
-        answer: 'Draft: what problem or need started it?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: who were the people, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: what did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, planning, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision and why I made it.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what came out of it, and any feedback.',
-      },
-    ],
   },
 
   {
@@ -232,32 +76,6 @@ export const projects: Project[] = [
       'Leading a five-person development team to turn CSUF’s first student-run designathon into a digital experience built for 100+ attendees.',
     category: 'community and leadership',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need to exist?',
-        answer: 'Draft: what problem or need started it?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: who were the people, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: what did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, planning, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision and why I made it.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what came out of it, and any feedback.',
-      },
-    ],
   },
 
   {
@@ -269,32 +87,6 @@ export const projects: Project[] = [
       'Exploring a more visual way to experience music by translating sound into color-driven interactions inspired by synesthesia and designed with deaf users in mind.',
     category: 'design',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need to exist?',
-        answer: 'Draft: what problem or need started it?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: who were the people, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: what did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, planning, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision and why I made it.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what came out of it, and any feedback.',
-      },
-    ],
   },
 
   {
@@ -306,32 +98,6 @@ export const projects: Project[] = [
       'Exploring how AI-powered recommendations could help college students move from wanting to go out more to actually finding local experiences that feel worth showing up for.',
     category: 'design',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need to exist?',
-        answer: 'Draft: what problem or need started it?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: who were the people, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: what did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, planning, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision and why I made it.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what came out of it, and any feedback.',
-      },
-    ],
   },
 
   {
@@ -343,32 +109,6 @@ export const projects: Project[] = [
       'Rethinking student transportation around two everyday barriers, cost and convenience, by bringing transit options together and rewarding more sustainable choices.',
     category: 'design',
     type: 'case-study',
-    caseStudy: [
-      {
-        question: 'Why did this need to exist?',
-        answer: 'Draft: what problem or need started it?',
-      },
-      {
-        question: 'Who was it for?',
-        answer: 'Draft: who were the people, and what were they trying to do?',
-      },
-      {
-        question: 'What was my part?',
-        answer: 'Draft: what did I own, and who did I work with?',
-      },
-      {
-        question: 'How did I approach it?',
-        answer: 'Draft: research, sketches, planning, iterations.',
-      },
-      {
-        question: 'What was the hardest call?',
-        answer: 'Draft: one decision and why I made it.',
-      },
-      {
-        question: 'What happened?',
-        answer: 'Draft: what came out of it, and any feedback.',
-      },
-    ],
   },
 
   {

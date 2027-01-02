@@ -17,6 +17,7 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let activeAudioElement: HTMLAudioElement | null = null;
+  let closeButton: HTMLButtonElement;
 
   function handleAudioPlay(audioElement: HTMLAudioElement) {
     if (activeAudioElement && activeAudioElement !== audioElement) {
@@ -34,10 +35,13 @@
 
   onMount(() => {
     const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement as HTMLElement | null;
     document.body.style.overflow = 'hidden';
+    closeButton.focus({ preventScroll: true });
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      previousFocus?.focus({ preventScroll: true });
     };
   });
 </script>
@@ -64,18 +68,20 @@
     }}
     role="dialog"
     aria-modal="true"
-    aria-labelledby="project-title"
+    aria-label={project.title}
     class="relative z-10 flex h-full w-full max-w-5xl flex-col overflow-hidden border-[#48232C]/10 bg-[#F5F3ED] text-[#48232C] shadow-2xl md:h-auto md:max-h-[85vh] md:rounded-2xl md:border"
   >
     <!-- Top bar -->
     <header
       class="flex shrink-0 items-center justify-between px-6 pt-5 md:px-10 md:pt-6"
     >
-      <span class="text-sm italic text-[#48232C]/65">{project.category}</span>
+      <span class="text-sm italic text-[#48232C]/75">{project.category}</span>
 
       <button
+        bind:this={closeButton}
+        type="button"
         on:click={onClose}
-        class="group inline-flex items-center gap-2 text-sm text-[#48232C]/65 transition-colors duration-200 hover:text-[#48232C]"
+        class="group inline-flex items-center gap-2 text-sm text-[#48232C]/75 transition-colors duration-200 hover:text-[#48232C]"
         aria-label="Close project"
       >
         <span>close</span>
@@ -95,7 +101,6 @@
         <div class="px-6 pb-10 pt-6 md:px-10 md:pb-12 md:pt-8">
           <!-- Project introduction -->
           <h1
-            id="project-title"
             class="flex flex-wrap items-center gap-3 text-3xl font-medium tracking-tight md:text-4xl"
           >
             {project.title}
@@ -103,7 +108,7 @@
           </h1>
 
           <div
-            class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#48232C]/65"
+            class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#48232C]/75"
           >
             <span>{project.role}</span>
             <span class="text-[#5E6B4E]">•</span>
@@ -119,7 +124,7 @@
           <!-- Audio project -->
           {#if project.type === 'audio'}
             <div>
-              <p class="mb-6 text-sm italic text-[#48232C]/65">
+              <p class="mb-6 text-sm italic text-[#48232C]/75">
                 a little something to listen to ↓
               </p>
 
@@ -135,9 +140,8 @@
             <!-- Case study work in progress -->
           {:else}
             <div
-              class="flex items-start gap-3 text-sm text-[#48232C]/65 md:text-base"
+              class="flex items-start gap-3 text-sm text-[#48232C]/75 md:text-base"
             >
-              <span class="mt-0.5 text-[#5E6B4E]" aria-hidden="true">✷</span>
               <p class="leading-relaxed">
                 The full case study is still taking shape. I'm putting together
                 the details, process, and thinking behind this project, so stay

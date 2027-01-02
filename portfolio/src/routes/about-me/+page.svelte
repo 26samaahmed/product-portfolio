@@ -217,7 +217,7 @@
 
     <!-- RIGHT: Photos stacked in one spot, cross-fading with the tabs -->
     <figure
-      class="page-reveal delay-1 flex flex-col items-center md:ml-auto md:items-end"
+      class="page-reveal delay-1 flex flex-col items-center md:ml-auto md:mt-5 md:items-end"
     >
       <button
         type="button"
