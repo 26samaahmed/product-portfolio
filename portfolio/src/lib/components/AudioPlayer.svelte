@@ -55,7 +55,7 @@
   }
 </script>
 
-<div class="group py-7 transition-colors duration-300 md:py-8">
+<div class="group py-5 transition-colors duration-300 md:py-6">
   <div class="flex gap-5 md:gap-8">
     <!-- Number -->
     <p class="pt-1 text-sm {light ? 'text-[#5E6B4E]' : 'text-[#C4CBAF]'}">
@@ -64,35 +64,25 @@
 
     <!-- Content -->
     <div class="min-w-0 flex-1">
-      <div
-        class="flex flex-col justify-between gap-2 md:flex-row md:items-start"
+      <h2
+        class="text-lg font-medium tracking-tight md:text-xl {light
+          ? 'text-[#48232C]'
+          : 'text-[#F5F3ED]'}"
       >
-        <div>
-          <h2
-            class="text-lg font-medium tracking-tight md:text-xl {light
-              ? 'text-[#48232C]'
-              : 'text-[#F5F3ED]'}"
-          >
-            {segment.title}
-          </h2>
+        {segment.title}
+      </h2>
 
-          <p
-            class="mt-1 text-sm italic {light
-              ? 'text-[#48232C]/65'
-              : 'text-[#D4C0AD]'}"
-          >
-            {segment.guest}
-          </p>
-        </div>
-
-        <p class="text-sm {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}">
-          {segment.duration}
-        </p>
-      </div>
+      <p
+        class="mt-1 text-sm italic {light
+          ? 'text-[#48232C]/75'
+          : 'text-[#D4C0AD]'}"
+      >
+        {segment.guest}
+      </p>
 
       <!-- Description -->
       <p
-        class="mt-3 text-sm leading-relaxed {light
+        class="mt-2 text-sm leading-relaxed {light
           ? 'text-[#48232C]/85'
           : 'text-[#E9E3DA]'}"
       >
@@ -100,7 +90,7 @@
       </p>
 
       <!-- Player -->
-      <div class="mt-6 flex items-center gap-4">
+      <div class="mt-4 flex items-center gap-4">
         <button
           type="button"
           on:click={togglePlay}
@@ -118,7 +108,7 @@
           <!-- Current time -->
           <span
             class="w-9 text-right text-xs {light
-              ? 'text-[#48232C]/65'
+              ? 'text-[#48232C]/75'
               : 'text-[#D4C0AD]'}"
           >
             {formatTime(currentTime)}
@@ -139,7 +129,7 @@
 
           <!-- Duration -->
           <span
-            class="w-9 text-xs {light ? 'text-[#48232C]/65' : 'text-[#D4C0AD]'}"
+            class="w-9 text-xs {light ? 'text-[#48232C]/75' : 'text-[#D4C0AD]'}"
           >
             {duration ? formatTime(duration) : segment.duration}
           </span>

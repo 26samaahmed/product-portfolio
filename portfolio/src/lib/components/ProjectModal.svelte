@@ -17,7 +17,7 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let activeAudioElement: HTMLAudioElement | null = null;
-  let closeButton: HTMLButtonElement;
+  let dialog: HTMLElement;
 
   function handleAudioPlay(audioElement: HTMLAudioElement) {
     if (activeAudioElement && activeAudioElement !== audioElement) {
@@ -37,7 +37,7 @@
     const previousOverflow = document.body.style.overflow;
     const previousFocus = document.activeElement as HTMLElement | null;
     document.body.style.overflow = 'hidden';
-    closeButton.focus({ preventScroll: true });
+    dialog.focus({ preventScroll: true });
 
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -66,10 +66,12 @@
       duration: reduceMotion ? 0 : 260,
       easing: cubicOut,
     }}
+    bind:this={dialog}
+    tabindex="-1"
     role="dialog"
     aria-modal="true"
     aria-label={project.title}
-    class="relative z-10 flex h-full w-full max-w-5xl flex-col overflow-hidden border-[#48232C]/10 bg-[#F5F3ED] text-[#48232C] shadow-2xl md:h-auto md:max-h-[85vh] md:rounded-2xl md:border"
+    class="relative z-10 flex outline-none h-full w-full max-w-5xl flex-col overflow-hidden border-[#48232C]/10 bg-[#F5F3ED] text-[#48232C] shadow-2xl md:h-auto md:max-h-[90vh] md:rounded-2xl md:border"
   >
     <!-- Top bar -->
     <header
@@ -78,7 +80,6 @@
       <span class="text-sm italic text-[#48232C]/75">{project.category}</span>
 
       <button
-        bind:this={closeButton}
         type="button"
         on:click={onClose}
         class="group inline-flex items-center gap-2 text-sm text-[#48232C]/75 transition-colors duration-200 hover:text-[#48232C]"
@@ -98,10 +99,10 @@
     {:else}
       <!-- Scrollable content -->
       <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div class="px-6 pb-10 pt-6 md:px-10 md:pb-12 md:pt-8">
+        <div class="px-6 pb-10 pt-5 md:px-10 md:pb-12">
           <!-- Project introduction -->
           <h1
-            class="flex flex-wrap items-center gap-3 text-3xl font-medium tracking-tight md:text-4xl"
+            class="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-tight md:text-3xl"
           >
             {project.title}
             <span class="text-xl text-[#5E6B4E]" aria-hidden="true">✷</span>
@@ -115,19 +116,19 @@
             <span>{project.duration}</span>
           </div>
 
-          <p class="mt-6 text-base leading-relaxed text-[#48232C]/85">
+          <p class="mt-5 text-base leading-relaxed text-[#48232C]/85">
             {project.preview}
           </p>
 
-          <div class="my-9 h-px bg-[#48232C]/15"></div>
+          <div
+            class="mt-7 h-px bg-[#48232C]/15 {project.type === 'audio'
+              ? 'mb-2'
+              : 'mb-7'}"
+          ></div>
 
           <!-- Audio project -->
           {#if project.type === 'audio'}
             <div>
-              <p class="mb-6 text-sm italic text-[#48232C]/75">
-                a little something to listen to ↓
-              </p>
-
               {#each audioSegments as segment, index}
                 <AudioPlayer {segment} onPlay={handleAudioPlay} light />
 
