@@ -3,9 +3,13 @@
   import HoppingStar from '$lib/components/HoppingStar.svelte';
 
   const stats = [
-    { value: '30,000+', label: 'advisors on the platform' },
-    { value: '10+', label: 'usability issues found' },
-    { value: '50+', label: 'hackathon organizers led' },
+    {
+      value: '30,000+',
+      label: 'advisors on the platform',
+      color: 'bg-[#F5F3ED]',
+    },
+    { value: '10+', label: 'usability issues found', color: 'bg-[#C4CBAF]' },
+    { value: '50+', label: 'hackathon organizers led', color: 'bg-[#D4C0AD]' },
   ];
 </script>
 
@@ -68,19 +72,17 @@
             I turn thousands of pieces of advisor feedback into clearer, better
             products.
           </p>
-          <ul
-            class="mt-10 flex max-w-[26rem] flex-wrap justify-between gap-x-6 gap-y-6"
-          >
+
+          <ul class="mt-10 flex flex-wrap gap-6 pl-1">
             {#each stats as stat}
-              <li>
-                <span
-                  class="mb-3 block h-5 w-8 rounded-t-full border border-b-0 border-[#C4CBAF]/60"
-                  aria-hidden="true"
-                ></span>
-                <p class="text-2xl text-[#C4CBAF]">
-                  <span data-hop="stat" class="inline-block">{stat.value}</span>
+              <li
+                data-hop="stat"
+                class="flex h-32 w-28 flex-col items-center justify-end rounded-t-full rounded-b-2xl border border-[#C4CBAF]/60 bg-[#F5F3ED]/5 px-2 pb-4 text-center outline outline-1 outline-offset-4 outline-[#C4CBAF]/2 transition-transform duration-300 hover:-translate-y-1"
+              >
+                <p class="text-2xl text-[#F5F3ED]">{stat.value}</p>
+                <p class="mt-1 text-[11px] leading-tight text-[#D4C0AD]">
+                  {stat.label}
                 </p>
-                <p class="mt-1 text-xs text-[#D4C0AD]">{stat.label}</p>
               </li>
             {/each}
           </ul>
